@@ -1,0 +1,61 @@
+---
+import '../styles/zelga.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import ajustes from '../data/ajustes.json';
+
+interface Props { titulo: string; descripcion: string; }
+const { titulo, descripcion } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo} · {ajustes.tienda}</title>
+  <meta name="description" content={descripcion} />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+</head>
+<body data-whatsapp={ajustes.whatsapp} data-tienda={ajustes.tienda}>
+
+<a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+<Cabecera />
+
+<main id="contenido">
+  <slot />
+</main>
+
+<Pie />
+
+<a class="fab-whatsapp" href="#" data-fab-whatsapp>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M17 9.6c0 3.4-3.1 6.1-7 6.1-.9 0-1.8-.15-2.6-.42L3.5 16.5l1.1-2.9A5.8 5.8 0 0 1 3 9.6C3 6.2 6.1 3.5 10 3.5s7 2.7 7 6.1Z"/></svg>
+  <span class="texto-fab">Escribinos</span><span class="visually-hidden">por WhatsApp</span>
+</a>
+
+<dialog class="carrito" id="carrito" closedby="any" aria-labelledby="carrito-titulo">
+  <div class="carrito-cuerpo">
+    <div class="carrito-cabeza">
+      <h2 id="carrito-titulo">Tu pedido</h2>
+      <button type="button" class="b-icono" commandfor="carrito" command="close" aria-label="Cerrar el carrito">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg>
+      </button>
+    </div>
+
+    <ul class="carrito-lista" id="carrito-lista"></ul>
+
+    <div class="carrito-pie" id="carrito-pie">
+      <div class="total"><span>Total</span><strong data-total>$0.00</strong></div>
+      <a class="boton b-primario" href="/pedido/" data-necesita-items hidden>Continuar con el pedido</a>
+      <p class="aviso">El pedido se confirma por WhatsApp. No se cobra nada en línea.</p>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/js/sitio.js"></script>
+<slot name="scripts" />
+</body>
+</html>

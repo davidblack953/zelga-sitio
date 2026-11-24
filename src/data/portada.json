@@ -1,0 +1,31 @@
+{
+  "kicker": "Joyería y accesorios · El Salvador",
+  "titulo": "Piezas pequeñas,",
+  "tituloCursiva": "días grandes",
+  "bajada": "Collares, aretes y pulseras seleccionados y armados a mano. Escribinos y te lo apartamos el mismo día.",
+  "imagen": "",
+  "botonTexto": "Ver el catálogo",
+  "marcas": [
+    "Hecho a mano",
+    "Entrega en San Salvador",
+    "Cambios dentro de 8 días"
+  ],
+  "destacadosTitulo": "Lo que más sale esta semana",
+  "destacadosBajada": "Las piezas que más se apartan por WhatsApp. Cantidades cortas: cuando se van, se van.",
+  "pasosTitulo": "Tres pasos y listo",
+  "pasosBajada": "No hay pago en línea. Armás el pedido acá y lo cerramos por WhatsApp, como ya lo hacemos.",
+  "pasos": [
+    {
+      "titulo": "Armá tu pedido",
+      "texto": "Agregá las piezas que querés. El carrito se guarda en tu teléfono, aunque cierres la página."
+    },
+    {
+      "titulo": "Mandá el detalle",
+      "texto": "Con un toque se abre WhatsApp con tu pedido ya escrito: piezas, cantidades y total."
+    },
+    {
+      "titulo": "Coordinamos entrega",
+      "texto": "Te confirmamos existencia y acordamos punto de entrega o envío, y la forma de pago."
+    }
+  ]
+}

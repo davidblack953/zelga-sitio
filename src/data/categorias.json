@@ -1,0 +1,27 @@
+[
+  {
+    "id": "collares",
+    "nombre": "Collares",
+    "nota": "Cadenas, dijes y gargantillas"
+  },
+  {
+    "id": "aretes",
+    "nombre": "Aretes",
+    "nota": "De poste, argollas y colgantes"
+  },
+  {
+    "id": "pulseras",
+    "nombre": "Pulseras",
+    "nota": "Eslabones, hilo y tobilleras"
+  },
+  {
+    "id": "anillos",
+    "nombre": "Anillos",
+    "nota": "Tallas 6 a 9"
+  },
+  {
+    "id": "accesorios",
+    "nombre": "Accesorios",
+    "nota": "Para el cabello y más"
+  }
+]

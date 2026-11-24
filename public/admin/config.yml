@@ -1,0 +1,180 @@
+# Panel de administración de Zelga online store.
+#
+# Para trabajar en la computadora no hace falta configurar nada de GitHub:
+# se abre /admin en Chrome o Edge, se elige el repositorio local y el panel
+# escribe directo en los archivos del proyecto.
+#
+# Al publicar el sitio, cambiar "repo" por el repositorio real.
+
+backend:
+  name: github
+  repo: usuario/zelga-sitio
+  branch: main
+
+media_folder: public/img
+public_folder: /img
+
+
+collections:
+  - name: productos
+    label: Productos
+    label_singular: Producto
+    description: Cada pieza de la tienda. Lo que agregue acá aparece en el catálogo.
+    folder: src/content/productos
+    create: true
+    delete: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{nombre}}'
+    identifier_field: nombre
+    summary: '{{nombre}} — ${{precio}}'
+    sortable_fields: [orden, nombre, precio, stock]
+    view_filters:
+      - label: Publicados
+        field: publicado
+        pattern: true
+      - label: Ocultos
+        field: publicado
+        pattern: false
+    fields:
+      - label: Nombre
+        name: nombre
+        widget: string
+        hint: Como quiere que se vea en la tienda.
+
+      - label: Foto
+        name: imagen
+        widget: image
+        required: false
+        hint: Si la deja vacía se usa un dibujo de respaldo. Lo ideal son fotos verticales.
+
+      - label: Precio
+        name: precio
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.5
+
+      - label: Categoría
+        name: categoria
+        widget: select
+        options:
+          - { label: Collares, value: collares }
+          - { label: Aretes, value: aretes }
+          - { label: Pulseras, value: pulseras }
+          - { label: Anillos, value: anillos }
+          - { label: Accesorios, value: accesorios }
+
+      - label: Frase corta
+        name: detalle
+        widget: string
+        hint: Una línea. Es lo que se lee en la tarjeta del catálogo.
+
+      - label: Descripción
+        name: body
+        widget: markdown
+        hint: El texto largo de la ficha del producto.
+
+      - label: Material
+        name: material
+        widget: string
+
+      - label: Medida
+        name: medida
+        widget: string
+
+      - label: Cuántas tiene
+        name: stock
+        widget: number
+        value_type: int
+        min: 0
+        hint: Con 3 o menos, la tienda avisa que quedan pocas.
+
+      - label: Colores o tallas
+        name: opciones
+        widget: list
+        required: false
+        field: { label: Opción, name: opcion, widget: string }
+        hint: Dejar vacío si la pieza es una sola. Con opciones, se eligen en la ficha.
+
+      - label: Tipo de opción
+        name: tipoOpcion
+        widget: select
+        default: color
+        options:
+          - { label: Color, value: color }
+          - { label: Talla, value: talla }
+
+      - label: Etiqueta
+        name: etiqueta
+        widget: string
+        required: false
+        hint: 'Opcional: "Nuevo", "Más vendido", "Edición corta".'
+
+      - label: Código
+        name: sku
+        widget: string
+        hint: Su código interno.
+
+      - label: Orden
+        name: orden
+        widget: number
+        value_type: int
+        default: 100
+        hint: Más bajo aparece primero.
+
+      - label: Publicado
+        name: publicado
+        widget: boolean
+        default: true
+        hint: Apagado, la pieza desaparece de la tienda sin borrarse.
+
+      - label: Dibujo de respaldo
+        name: arte
+        widget: select
+        default: dije
+        required: false
+        options: [collar, aretes, pulsera, anillo, prendedores, perlas, tobillera, dije, diadema]
+        hint: Solo se usa cuando no hay foto.
+
+  - name: configuracion
+    label: Configuración
+    files:
+      - name: portada
+        label: Portada
+        file: src/data/portada.json
+        fields:
+          - { label: Antetítulo, name: kicker, widget: string }
+          - { label: Titular, name: titulo, widget: string }
+          - { label: Titular en cursiva, name: tituloCursiva, widget: string }
+          - { label: Párrafo de presentación, name: bajada, widget: text }
+          - { label: Foto principal, name: imagen, widget: image, required: false }
+          - { label: Texto del botón, name: botonTexto, widget: string }
+          - label: Sellos
+            name: marcas
+            widget: list
+            field: { label: Sello, name: sello, widget: string }
+          - { label: Título de destacados, name: destacadosTitulo, widget: string }
+          - { label: Bajada de destacados, name: destacadosBajada, widget: text }
+          - { label: Título de cómo comprar, name: pasosTitulo, widget: string }
+          - { label: Bajada de cómo comprar, name: pasosBajada, widget: text }
+          - label: Pasos
+            name: pasos
+            widget: list
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: text }
+
+      - name: ajustes
+        label: Datos de la tienda
+        file: src/data/ajustes.json
+        fields:
+          - { label: Nombre de la tienda, name: tienda, widget: string }
+          - label: Número de WhatsApp
+            name: whatsapp
+            widget: string
+            pattern: ['^[0-9]{8,15}$', 'Solo números, con el código de país y sin signos. Ejemplo: 50370000000']
+            hint: Con código de país, sin + ni espacios.
+          - { label: Enlace de TikTok, name: tiktok, widget: string, required: false }
+          - { label: Descripción del pie, name: descripcionPie, widget: text }
+          - { label: Aviso legal del pie, name: avisoPie, widget: text }

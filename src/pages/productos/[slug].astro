@@ -1,0 +1,155 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import { money } from '../../lib/formato';
+import categorias from '../../data/categorias.json';
+
+export async function getStaticPaths() {
+  const productos = await getCollection('productos', (p) => p.data.publicado);
+  return productos.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+
+const categoria = categorias.find((c) => c.id === d.categoria)?.nombre ?? d.categoria;
+const tope = Math.max(1, Math.min(20, d.stock));
+const etiquetaOpcion = d.tipoOpcion === 'talla' ? 'Talla' : 'Color';
+
+const MUESTRAS: Record<string, string> = {
+  'Dorado': '#d4a24a', 'Plateado': '#c8ccd1', 'Turquesa': '#17807e', 'Olivo': '#6f7d43',
+  'Blanco': '#f4f1ea', 'Marfil': '#efe6d2', 'Oro mate': '#c79a52', 'Plata mate': '#b9bdc2',
+  'Oro rosa': '#d9a08a', 'Arena': '#ddc9a8', 'Girasol': '#d99b1c',
+};
+
+const VISTAS = [
+  { nombre: 'Vista de frente', transform: 'none' },
+  { nombre: 'Vista en detalle', transform: 'scale(1.35) rotate(-6deg)' },
+  { nombre: 'Vista completa', transform: 'scale(.78)' },
+];
+
+const todos = await getCollection('productos', (x) => x.data.publicado);
+const mismos = todos.filter((x) => x.data.categoria === d.categoria && x.id !== p.id).slice(0, 4);
+const completar = todos.filter((x) => x.data.categoria !== d.categoria).slice(0, 4 - mismos.length);
+const relacionados = [...mismos, ...completar];
+---
+<Base titulo={d.nombre} descripcion={d.detalle}>
+
+  <section class="seccion">
+    <div class="envoltura">
+      <nav class="ruta" aria-label="Ruta">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href="/tienda/">Catálogo</a></li>
+          <li aria-hidden="true">/</li>
+          <li>{d.nombre}</li>
+        </ol>
+      </nav>
+
+      <div class="producto">
+        <div class="galeria" id="galeria">
+          <div class="galeria-marco">
+            {VISTAS.map((v, i) => (
+              <Foto
+                imagen={d.imagen}
+                arte={d.arte}
+                alt={`${d.nombre}. ${v.nombre}.`}
+                clase={`vista-${i + 1}`}
+                ratio="4 / 5"
+              />
+            ))}
+          </div>
+
+          <fieldset>
+            <legend class="visually-hidden">Vistas del producto</legend>
+            <div class="miniaturas">
+              {VISTAS.map((v, i) => (
+                <div class="mini">
+                  <input type="radio" name="vista" id={`vista-${i + 1}`} checked={i === 0} />
+                  <label for={`vista-${i + 1}`}>
+                    <Foto imagen={d.imagen} arte={d.arte} alt="" ratio="1" />
+                    <span class="visually-hidden">{v.nombre}</span>
+                  </label>
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="ficha-producto">
+          <div>
+            <span class="kicker">{categoria}</span>
+            <h1>{d.nombre}</h1>
+          </div>
+
+          <p class="precio-grande">{money(d.precio)}</p>
+          <div class="descripcion"><Content /></div>
+
+          <form id="form-agregar"
+                data-sku={d.sku}
+                data-nombre={d.nombre}
+                data-precio={d.precio}
+                data-url={`/productos/${p.id}/`}
+                data-img={d.imagen ?? ''}>
+            {d.opciones.length > 0 && (
+              <fieldset style="border:0; padding:0; margin:0 0 1.15rem">
+                <legend style="padding:0; margin-block-end:.55rem; font-weight:550">{etiquetaOpcion}</legend>
+                <div class="variantes">
+                  {d.opciones.map((o, i) => (
+                    <label class="variante">
+                      <input type="radio" name="variante" value={o} checked={i === 0} />
+                      {MUESTRAS[o] && <span class="muestra" style={`background:${MUESTRAS[o]}`} aria-hidden="true"></span>}
+                      {o}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            <div class="campo" style="max-inline-size: 11rem">
+              <label for="cant">Cantidad</label>
+              <div class="cantidad">
+                <button type="button" class="b-icono" id="cant-menos" aria-label="Disminuir cantidad">−</button>
+                <input type="number" id="cant" name="cant" value="1" min="1" max={tope} step="1" inputmode="numeric" />
+                <button type="button" class="b-icono" id="cant-mas" aria-label="Aumentar cantidad">+</button>
+              </div>
+            </div>
+
+            <button type="submit" class="b-primario" style="inline-size: 100%; max-inline-size: 24rem">Agregar al pedido</button>
+          </form>
+
+          <p class="nota">Se aparta al confirmar por WhatsApp. No se cobra en línea.</p>
+
+          <dl class="especificaciones">
+            <dt>Código</dt><dd>{d.sku}</dd>
+            <dt>Material</dt><dd>{d.material}</dd>
+            <dt>Medida</dt><dd>{d.medida}</dd>
+            <dt>Disponibilidad</dt><dd>{d.stock > 3 ? 'En existencia' : d.stock > 0 ? `Últimas ${d.stock} piezas` : 'Agotado'}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relacionados.length > 0 && (
+    <section class="seccion">
+      <div class="envoltura">
+        <div class="seccion-cabeza">
+          <div>
+            <span class="kicker">También te puede gustar</span>
+            <h2 class="display-m">De la misma categoría</h2>
+          </div>
+        </div>
+        <ul class="rejilla">
+          {relacionados.map((r) => <li><TarjetaProducto p={r} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <script type="module" src="/js/producto.js" slot="scripts"></script>
+</Base>

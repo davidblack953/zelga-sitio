@@ -1,0 +1,65 @@
+---
+/**
+ * Ilustraciones de respaldo mientras no haya fotos reales.
+ * Cuando el producto trae imagen, este componente no se usa.
+ */
+interface Props { clave?: string; }
+const { clave = 'dije' } = Astro.props;
+
+const CUERPOS: Record<string, string> = {
+  collar: `<path d="M22 32 Q60 86 98 32" fill="none" stroke="var(--cafe)" stroke-width="2.5"/>
+    <circle cx="60" cy="82" r="11" fill="var(--girasol)"/><circle cx="60" cy="82" r="4" fill="var(--cafe)"/>
+    <g fill="var(--girasol)"><circle cx="60" cy="66" r="4"/><circle cx="60" cy="98" r="4"/><circle cx="44" cy="82" r="4"/><circle cx="76" cy="82" r="4"/></g>`,
+  aretes: `<g stroke="var(--cafe)" stroke-width="2" fill="none"><circle cx="44" cy="30" r="5"/><circle cx="76" cy="30" r="5"/><path d="M44 35v20"/><path d="M76 35v20"/></g>
+    <path d="M44 55l11 17-11 17-11-17z" fill="var(--turquesa)"/>
+    <path d="M76 55l11 17-11 17-11-17z" fill="var(--turquesa)"/>`,
+  pulsera: `<circle cx="60" cy="60" r="30" fill="none" stroke="var(--cafe)" stroke-width="3"/>
+    <g fill="var(--olivo)"><ellipse cx="60" cy="30" rx="8" ry="4.5" transform="rotate(-18 60 30)"/>
+    <ellipse cx="90" cy="60" rx="8" ry="4.5" transform="rotate(72 90 60)"/>
+    <ellipse cx="60" cy="90" rx="8" ry="4.5" transform="rotate(-18 60 90)"/>
+    <ellipse cx="30" cy="60" rx="8" ry="4.5" transform="rotate(72 30 60)"/></g>`,
+  anillo: `<circle cx="60" cy="70" r="24" fill="none" stroke="var(--cafe)" stroke-width="5"/>
+    <path d="M60 32l11 10-11 10-11-10z" fill="var(--girasol)"/>`,
+  prendedores: `<rect x="22" y="42" width="36" height="9" rx="4.5" fill="var(--cafe)"/>
+    <rect x="62" y="62" width="36" height="9" rx="4.5" fill="var(--olivo)"/>
+    <circle cx="30" cy="76" r="7" fill="var(--girasol)"/><circle cx="90" cy="38" r="7" fill="var(--turquesa)"/>`,
+  perlas: `<path d="M24 40 Q60 78 96 40" fill="none" stroke="var(--cafe)" stroke-width="1.5"/>
+    <g fill="#fffdf8" stroke="var(--cafe)" stroke-width=".9">
+    <circle cx="32" cy="48" r="5"/><circle cx="45" cy="59" r="5"/><circle cx="60" cy="64" r="5.6"/>
+    <circle cx="75" cy="59" r="5"/><circle cx="88" cy="48" r="5"/></g>`,
+  tobillera: `<path d="M26 54 Q60 44 94 54" fill="none" stroke="var(--cafe)" stroke-width="2.5"/>
+    <g fill="var(--turquesa)"><circle cx="40" cy="58" r="4"/><circle cx="60" cy="54" r="4"/><circle cx="80" cy="58" r="4"/></g>
+    <path d="M60 62v14" stroke="var(--cafe)" stroke-width="1.5"/><circle cx="60" cy="82" r="6" fill="var(--girasol)"/>`,
+  dije: `<path d="M28 34 Q60 72 92 34" fill="none" stroke="var(--cafe)" stroke-width="2"/>
+    <path d="M60 68c-9 9-14 15-14 22a14 14 0 0 0 28 0c0-7-5-13-14-22z" fill="var(--olivo)"/>`,
+  diadema: `<path d="M24 84 Q60 24 96 84" fill="none" stroke="var(--cafe)" stroke-width="4"/>
+    <circle cx="60" cy="38" r="7" fill="var(--girasol)"/>
+    <circle cx="42" cy="52" r="4.5" fill="var(--turquesa)"/><circle cx="78" cy="52" r="4.5" fill="var(--turquesa)"/>`,
+  portada: `<g stroke="var(--cafe)" fill="none"><path d="M150 90 Q300 330 450 90" stroke-width="3.5"/></g>
+    <circle cx="300" cy="300" r="46" fill="var(--girasol)"/><circle cx="300" cy="300" r="17" fill="var(--cafe)"/>
+    <g fill="var(--girasol)"><circle cx="300" cy="238" r="17"/><circle cx="300" cy="362" r="17"/>
+    <circle cx="238" cy="300" r="17"/><circle cx="362" cy="300" r="17"/>
+    <circle cx="256" cy="256" r="13"/><circle cx="344" cy="256" r="13"/>
+    <circle cx="256" cy="344" r="13"/><circle cx="344" cy="344" r="13"/></g>
+    <circle cx="178" cy="552" r="72" fill="none" stroke="var(--cafe)" stroke-width="4.5"/>
+    <g fill="var(--olivo)">
+      <ellipse cx="178" cy="480" rx="20" ry="10" transform="rotate(-18 178 480)"/>
+      <ellipse cx="250" cy="552" rx="20" ry="10" transform="rotate(72 250 552)"/>
+      <ellipse cx="178" cy="624" rx="20" ry="10" transform="rotate(-18 178 624)"/>
+      <ellipse cx="106" cy="552" rx="20" ry="10" transform="rotate(72 106 552)"/>
+    </g>
+    <g stroke="var(--cafe)" stroke-width="3.5" fill="none">
+      <circle cx="384" cy="474" r="13"/><path d="M384 487v44"/>
+      <circle cx="452" cy="474" r="13"/><path d="M452 487v44"/>
+    </g>
+    <path d="M384 531l26 42-26 42-26-42z" fill="var(--turquesa)"/>
+    <path d="M452 531l26 42-26 42-26-42z" fill="var(--turquesa)"/>`,
+};
+
+/* La composición de la portada ocupa un lienzo más alto que las piezas sueltas. */
+const VIEWBOX: Record<string, string> = { portada: '0 0 600 750' };
+
+const cuerpo = CUERPOS[clave] ?? CUERPOS.dije;
+const viewBox = VIEWBOX[clave] ?? '0 0 120 120';
+---
+<svg viewBox={viewBox} role="presentation" aria-hidden="true" set:html={cuerpo} />

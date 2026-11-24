@@ -1,0 +1,33 @@
+---
+import Arte from './Arte.astro';
+
+/**
+ * Hueco de foto. Si el producto tiene imagen, la usa; si no, dibuja la
+ * ilustración. La proporción y el recorte los define .foto en el CSS.
+ * `prioridad` solo para la imagen principal de la portada: es la que
+ * define el LCP, lleva fetchpriority alto y nunca carga diferida.
+ */
+interface Props {
+  imagen?: string;
+  arte?: string;
+  alt?: string;
+  ratio?: string;
+  clase?: string;
+  prioridad?: boolean;
+}
+const { imagen, arte = 'dije', alt = '', ratio, clase, prioridad = false } = Astro.props;
+---
+<figure class:list={['foto', clase]} style={ratio ? `--ratio: ${ratio}` : undefined}>
+  {imagen
+    ? <img
+        src={imagen}
+        alt={alt}
+        width="1200"
+        height="1500"
+        decoding="async"
+        loading={prioridad ? 'eager' : 'lazy'}
+        fetchpriority={prioridad ? 'high' : undefined}
+      />
+    : <Arte clave={arte} />}
+  <slot />
+</figure>

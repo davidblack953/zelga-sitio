@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import portada from '../data/portada.json';
+import categorias from '../data/categorias.json';
+
+const todos = (await getCollection('productos', (p) => p.data.publicado))
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const destacados = todos.slice(0, 3);
+const resto = todos.slice(3, 6);
+const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).length;
+---
+<Base titulo="Joyería y accesorios" descripcion={portada.bajada}>
+
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">{portada.kicker}</p>
+      <h1 class="display-xl">{portada.titulo}<br /><span class="cursiva">{portada.tituloCursiva}</span></h1>
+      <p class="bajada">{portada.bajada}</p>
+      <div class="acciones">
+        <a class="boton b-primario" href="/tienda/">{portada.botonTexto}</a>
+        <a class="boton b-enlace" href="#como-comprar">Cómo comprar</a>
+      </div>
+      <ul class="marcas">
+        {portada.marcas.map((m) => <li>{m}</li>)}
+      </ul>
+    </div>
+
+    <Foto
+      imagen={portada.imagen || undefined}
+      arte="portada"
+      alt="Piezas de la colección de Zelga"
+      clase="hero-foto"
+      prioridad={true}
+    />
+  </section>
+
+  <section class="seccion">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <div>
+          <span class="kicker">Categorías</span>
+          <h2 class="display-l">Por dónde empezar</h2>
+        </div>
+        <a class="boton b-enlace" href="/tienda/">Ver todo</a>
+      </div>
+
+      <ul class="categorias">
+        {categorias.map((c) => (
+          <li class="categoria">
+            <h3><a href={`/tienda/?cat=${c.id}`}>{c.nombre}</a></h3>
+            <p>{c.nota}</p>
+            <p class="pista">{cuantas(c.id)} {cuantas(c.id) === 1 ? 'pieza' : 'piezas'}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <div>
+          <span class="kicker">Destacados</span>
+          <h2 class="display-l" set:html={portada.destacadosTitulo.replace(' esta', '<br>esta')} />
+          <p>{portada.destacadosBajada}</p>
+        </div>
+        <a class="boton b-enlace" href="/tienda/">Catálogo completo</a>
+      </div>
+
+      <ul class="editorial">
+        {destacados.map((p) => <li><TarjetaProducto p={p} /></li>)}
+      </ul>
+
+      {resto.length > 0 && (
+        <ul class="rejilla" style="margin-block-start: clamp(1.5rem, 3vw, 2.5rem)">
+          {resto.map((p) => <li><TarjetaProducto p={p} /></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="seccion oscura" id="como-comprar">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <div>
+          <span class="kicker">Cómo comprar</span>
+          <h2 class="display-l">{portada.pasosTitulo}</h2>
+          <p>{portada.pasosBajada}</p>
+        </div>
+      </div>
+
+      <ol class="pasos-grandes">
+        {portada.pasos.map((paso, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{paso.titulo}</h3>
+            <p>{paso.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+</Base>

@@ -1,0 +1,37 @@
+---
+import ajustes from '../data/ajustes.json';
+---
+<footer class="site-footer">
+  <div class="envoltura">
+    <div class="footer-rejilla">
+      <div>
+        <h3>{ajustes.tienda}</h3>
+        <p style="color: var(--texto-suave)">{ajustes.descripcionPie}</p>
+      </div>
+      <div>
+        <h3>Tienda</h3>
+        <ul>
+          <li><a href="/tienda/">Todo el catálogo</a></li>
+          <li><a href="/tienda/?cat=collares">Collares</a></li>
+          <li><a href="/tienda/?cat=aretes">Aretes</a></li>
+          <li><a href="/tienda/?cat=pulseras">Pulseras</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><a href="/#como-comprar">Cómo comprar</a></li>
+          <li><a href="/pedido/">Revisar mi pedido</a></li>
+          <li><a href="#" data-fab-whatsapp>Escribir por WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Seguinos</h3>
+        <ul>
+          <li><a href={ajustes.tiktok} rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">{ajustes.avisoPie}</p>
+  </div>
+</footer>

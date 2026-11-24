@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+
+# El panel se genera con "npm run admin" (lo hace npm install solo).
+public/admin/sveltia-cms.js
+public/admin/fonts/

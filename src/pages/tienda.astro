@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TarjetaProducto from '../components/TarjetaProducto.astro';
+import categorias from '../data/categorias.json';
+
+/* Todo el catálogo se renderiza en el servidor: así el buscador lo indexa.
+   Los filtros solo muestran y ocultan lo que ya está en la página. */
+const productos = (await getCollection('productos', (p) => p.data.publicado))
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const precios = productos.map((p) => p.data.precio);
+const minimo = Math.floor(Math.min(...precios));
+const maximo = Math.ceil(Math.max(...precios));
+const cuantas = (id: string) => productos.filter((p) => p.data.categoria === id).length;
+---
+<Base titulo="Catálogo" descripcion="Catálogo completo de Zelga online store, con filtros por categoría y precio.">
+
+  <section class="seccion">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <div>
+          <span class="kicker">Catálogo</span>
+          <h1 class="display-l">Todas las piezas</h1>
+          <p>Filtrá por categoría, precio o buscá por nombre. Los filtros se aplican al instante.</p>
+        </div>
+      </div>
+
+      <div class="catalogo">
+        <search>
+          <form class="panel-filtros" id="filtros" method="GET" action="/tienda/" aria-labelledby="filtros-titulo">
+            <h2 id="filtros-titulo">Filtros</h2>
+
+            <div class="campo">
+              <label for="q">Buscar</label>
+              <input type="search" id="q" name="q" placeholder="collar, perla, olivo…"
+                     autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+            </div>
+
+            <fieldset>
+              <legend>Categoría</legend>
+              {categorias.filter((c) => cuantas(c.id) > 0).map((c) => (
+                <div class="opcion">
+                  <input type="checkbox" id={`cat-${c.id}`} name="cat" value={c.id} />
+                  <label for={`cat-${c.id}`}>{c.nombre} ({cuantas(c.id)})</label>
+                </div>
+              ))}
+            </fieldset>
+
+            <fieldset>
+              <legend>Precio</legend>
+              <div class="campo">
+                <label for="max">Hasta <output id="max-salida" for="max">${maximo}</output></label>
+                <input type="range" id="max" name="max" min={minimo} max={maximo} step="1" value={maximo} style="accent-color: var(--turquesa)" />
+                <span class="pista">El catálogo va de ${minimo} a ${maximo}.</span>
+              </div>
+            </fieldset>
+
+            <div class="acciones-filtro">
+              <button type="submit" class="b-primario">Aplicar</button>
+              <button type="reset" class="b-contorno">Limpiar</button>
+            </div>
+          </form>
+        </search>
+
+        <div>
+          <div class="barra-resultados">
+            <p class="cuenta-resultados" id="cuenta-resultados" role="status">{productos.length} piezas</p>
+            <div class="select-envoltura" style="max-inline-size: 14rem">
+              <label class="visually-hidden" for="orden">Ordenar por</label>
+              <select id="orden" name="orden">
+                <option value="relevancia">Orden sugerido</option>
+                <option value="precio-asc">Precio: de menor a mayor</option>
+                <option value="precio-desc">Precio: de mayor a menor</option>
+                <option value="nombre">Nombre A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <ul class="rejilla" id="resultados">
+            {productos.map((p) => (
+              <li
+                data-cat={p.data.categoria}
+                data-precio={p.data.precio}
+                data-nombre={p.data.nombre}
+                data-orden={p.data.orden}
+                data-busca={`${p.data.nombre} ${p.data.detalle} ${p.data.material} ${p.data.categoria}`.toLowerCase()}
+              >
+                <TarjetaProducto p={p} />
+              </li>
+            ))}
+          </ul>
+
+          <div class="vacio" id="sin-resultados" hidden>
+            <h3>No encontramos piezas con esos filtros</h3>
+            <p>Probá quitando el precio máximo o buscando con otra palabra.</p>
+            <button type="button" class="b-contorno" id="limpiar-vacio">Limpiar filtros</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/js/tienda.js" slot="scripts"></script>
+</Base>

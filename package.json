@@ -1,0 +1,21 @@
+{
+  "name": "zelga-online-store",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "admin": "node scripts/copiar-admin.mjs",
+    "postinstall": "node scripts/copiar-admin.mjs"
+  },
+  "dependencies": {
+    "@sveltia/cms": "^0.271.3",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@fontsource-variable/material-symbols-outlined": "^5.3.9",
+    "@fontsource-variable/source-sans-3": "^5.3.1"
+  }
+}

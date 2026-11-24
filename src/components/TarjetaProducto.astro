@@ -1,0 +1,46 @@
+---
+import Foto from './Foto.astro';
+import { money } from '../lib/formato';
+import categorias from '../data/categorias.json';
+
+interface Props { p: any; }
+const { p } = Astro.props;
+
+const url = `/productos/${p.id}/`;
+const insignia = p.data.etiqueta || (p.data.stock > 0 && p.data.stock <= 3 ? `Últimas ${p.data.stock}` : '');
+const categoria = categorias.find((c) => c.id === p.data.categoria)?.nombre ?? p.data.categoria;
+const tieneOpciones = p.data.opciones.length > 0;
+---
+<article class="card">
+  <Foto imagen={p.data.imagen} arte={p.data.arte} alt={p.data.nombre}>
+    {insignia && <p class="etiqueta">{insignia}</p>}
+  </Foto>
+
+  <hgroup>
+    <h3><a class="card-link" href={url}>{p.data.nombre}</a></h3>
+    <p class="cat">{categoria}</p>
+  </hgroup>
+
+  <p class="detalle">{p.data.detalle}</p>
+
+  <footer>
+    <span class="precio">{money(p.data.precio)}</span>
+
+    {tieneOpciones ? (
+      /* Con opciones no se agrega a ciegas: la elección vive en la ficha. */
+      <span class="pista">{p.data.tipoOpcion === 'talla' ? 'Elegí talla' : 'Elegí color'}</span>
+    ) : (
+      <button
+        type="button"
+        class="b-contorno"
+        data-agregar
+        data-sku={p.data.sku}
+        data-nombre={p.data.nombre}
+        data-precio={p.data.precio}
+        data-url={url}
+        data-img={p.data.imagen ?? ''}
+        aria-label={`Agregar ${p.data.nombre} al carrito`}
+      >Agregar</button>
+    )}
+  </footer>
+</article>

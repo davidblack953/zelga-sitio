@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Mi pedido" descripcion="Revisá tu pedido y mandalo por WhatsApp.">
+
+  <section class="seccion">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <div>
+          <span class="kicker">Pedido</span>
+          <h1 class="display-l">Revisá y mandá<br />tu pedido</h1>
+          <p>Completá tus datos y se abre WhatsApp con todo el detalle escrito. Sin pago en línea.</p>
+        </div>
+      </div>
+
+      <nav aria-label="Progreso del pedido">
+        <ol class="pasos">
+          <li><span class="num">1</span> Elegir piezas</li>
+          <li aria-current="step"><span class="num">2</span> Tus datos</li>
+          <li><span class="num">3</span> Confirmar por WhatsApp</li>
+        </ol>
+      </nav>
+
+      <div class="pedido">
+        <div>
+          <form class="bloque" id="form-pedido" aria-labelledby="datos-titulo">
+            <h2 id="datos-titulo">Tus datos</h2>
+            <p class="pista" style="margin-block-end:1.25rem">Los campos marcados <span aria-hidden="true">*</span> son obligatorios.</p>
+
+            <div class="campo">
+              <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+              <input type="text" id="nombre" name="nombre" required autocomplete="name" maxlength="100" data-error="e-nombre" />
+              <p class="error-msg" id="e-nombre"><span role="img" aria-label="Error">⚠</span> Escribí tu nombre para poder apartarte las piezas.</p>
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono de WhatsApp <span aria-hidden="true">*</span></label>
+              <span class="pista" id="tel-pista">Ocho dígitos, por ejemplo 7777 7777.</span>
+              <input type="tel" id="telefono" name="telefono" required autocomplete="tel"
+                     inputmode="numeric" pattern="[0-9 +\-]{8,15}" aria-describedby="tel-pista" data-error="e-telefono" />
+              <p class="error-msg" id="e-telefono"><span role="img" aria-label="Error">⚠</span> Escribí un teléfono de 8 dígitos, solo números.</p>
+            </div>
+
+            <fieldset style="border:0; padding:0; margin:0 0 1.25rem">
+              <legend style="padding:0; margin-block-end:.6rem; font-weight:550; font-size:.9375rem">¿Cómo preferís recibirlo? <span aria-hidden="true">*</span></legend>
+              <div class="opcion">
+                <input type="radio" id="entrega-punto" name="entrega" value="Punto de entrega" checked required />
+                <label for="entrega-punto">Punto de entrega en San Salvador</label>
+              </div>
+              <div class="opcion">
+                <input type="radio" id="entrega-envio" name="entrega" value="Envío a domicilio" required />
+                <label for="entrega-envio">Envío a domicilio</label>
+              </div>
+              <div class="opcion">
+                <input type="radio" id="entrega-retiro" name="entrega" value="Retiro acordado" required />
+                <label for="entrega-retiro">Lo coordinamos por mensaje</label>
+              </div>
+            </fieldset>
+
+            <div class="campo" id="campo-direccion" hidden>
+              <label for="direccion">Dirección de envío</label>
+              <textarea id="direccion" name="direccion" autocomplete="street-address" maxlength="300"
+                        placeholder="Colonia, calle, número, punto de referencia"></textarea>
+            </div>
+
+            <div class="campo">
+              <label for="notas">Notas para nosotros</label>
+              <textarea id="notas" name="notas" maxlength="300" placeholder="¿Es un regalo? ¿Alguna preferencia de color?"></textarea>
+            </div>
+
+            <button type="submit" class="b-primario" id="enviar" style="inline-size:100%">Abrir WhatsApp con mi pedido</button>
+            <p class="pista" style="margin-block-start:.85rem">Se abre la aplicación con el mensaje listo. Vos lo revisás antes de enviarlo.</p>
+          </form>
+        </div>
+
+        <aside aria-labelledby="resumen-titulo">
+          <div class="bloque">
+            <h2 id="resumen-titulo">Resumen</h2>
+            <ul class="resumen-lista" id="resumen-lista"></ul>
+
+            <div class="totales">
+              <div><span>Piezas</span><span class="monto" id="resumen-piezas">0</span></div>
+              <div class="gran-total"><span>Total</span><span class="monto" id="resumen-total">$0.00</span></div>
+            </div>
+
+            <p class="pista" style="margin-block-start:1.1rem">El envío se cotiza por mensaje según la zona.</p>
+            <a class="boton b-contorno" href="/tienda/" style="inline-size:100%; margin-block-start:1.1rem">Seguir viendo el catálogo</a>
+          </div>
+
+          <div class="bloque" id="aviso-vacio" hidden>
+            <h2>Tu pedido está vacío</h2>
+            <p style="color:var(--texto-suave); margin-block-end:1.1rem">Agregá al menos una pieza antes de mandar el mensaje.</p>
+            <a class="boton b-primario" href="/tienda/">Ir al catálogo</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/js/pedido.js" slot="scripts"></script>
+</Base>

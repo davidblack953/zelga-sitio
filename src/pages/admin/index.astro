@@ -1,0 +1,25 @@
+---
+/**
+ * Panel de administración.
+ *
+ * Vive como página de Astro y no como archivo suelto en public/ porque el
+ * servidor de desarrollo no resuelve /admin/ a /admin/index.html: daba 404.
+ * Así la dirección es la misma mientras se desarrolla y una vez publicado.
+ *
+ * El script va con is:inline para que Astro no intente procesar el bundle,
+ * que se copia a public/admin/ con "npm run admin".
+ */
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Zelga — administración</title>
+  <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+</head>
+<body>
+  <script is:inline src="/admin/sveltia-cms.js"></script>
+</body>
+</html>
