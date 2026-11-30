@@ -1,4 +1,5 @@
 ---
+imagen: "/img/anillo-ambar.webp"
 nombre: "Anillo Ámbar"
 sku: "ZL-004"
 categoria: "anillos"
