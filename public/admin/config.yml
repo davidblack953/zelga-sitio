@@ -27,7 +27,9 @@ collections:
     format: yaml-frontmatter
     slug: '{{nombre}}'
     identifier_field: nombre
+    thumbnail: imagen
     summary: '{{nombre}} — ${{precio}}'
+    preview_path: 'productos/{{slug}}'
     sortable_fields: [orden, nombre, precio, stock]
     view_filters:
       - label: Publicados
@@ -37,16 +39,16 @@ collections:
         field: publicado
         pattern: false
     fields:
+      - label: Foto de la pieza
+        name: imagen
+        widget: image
+        required: false
+        hint: Desde el teléfono puede tomarla en el momento.
+
       - label: Nombre
         name: nombre
         widget: string
         hint: Como quiere que se vea en la tienda.
-
-      - label: Foto
-        name: imagen
-        widget: image
-        required: false
-        hint: Si la deja vacía se usa un dibujo de respaldo. Lo ideal son fotos verticales.
 
       - label: Precio
         name: precio
@@ -68,34 +70,39 @@ collections:
       - label: Frase corta
         name: detalle
         widget: string
-        hint: Una línea. Es lo que se lee en la tarjeta del catálogo.
+        required: false
+        hint: Una línea, la que se lee en el catálogo.
 
       - label: Descripción
         name: body
-        widget: markdown
-        hint: El texto largo de la ficha del producto.
+        widget: text
+        required: false
+        hint: El texto largo de la ficha. Puede dejarlo para después.
 
       - label: Material
         name: material
         widget: string
+        required: false
 
       - label: Medida
         name: medida
         widget: string
+        required: false
 
       - label: Cuántas tiene
         name: stock
         widget: number
         value_type: int
         min: 0
-        hint: Con 3 o menos, la tienda avisa que quedan pocas.
+        default: 1
+        hint: Con 3 o menos avisa que quedan pocas.
 
       - label: Colores o tallas
         name: opciones
         widget: list
         required: false
         field: { label: Opción, name: opcion, widget: string }
-        hint: Dejar vacío si la pieza es una sola. Con opciones, se eligen en la ficha.
+        hint: Vacío si la pieza es una sola.
 
       - label: Tipo de opción
         name: tipoOpcion
@@ -109,33 +116,26 @@ collections:
         name: etiqueta
         widget: string
         required: false
-        hint: 'Opcional: "Nuevo", "Más vendido", "Edición corta".'
+        hint: 'Opcional: Nuevo, Más vendido…'
 
       - label: Código
         name: sku
         widget: string
-        hint: Su código interno.
+        required: false
+        hint: Opcional, su código interno.
 
       - label: Orden
         name: orden
         widget: number
         value_type: int
         default: 100
-        hint: Más bajo aparece primero.
+        hint: Más bajo, aparece antes.
 
       - label: Publicado
         name: publicado
         widget: boolean
         default: true
-        hint: Apagado, la pieza desaparece de la tienda sin borrarse.
-
-      - label: Dibujo de respaldo
-        name: arte
-        widget: select
-        default: dije
-        required: false
-        options: [collar, aretes, pulsera, anillo, prendedores, perlas, tobillera, dije, diadema]
-        hint: Solo se usa cuando no hay foto.
+        hint: Apagado, se oculta sin borrarse.
 
   - name: configuracion
     label: Configuración

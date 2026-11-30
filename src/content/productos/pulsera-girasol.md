@@ -1,4 +1,5 @@
 ---
+imagen: "/img/pulsera-girasol.webp"
 nombre: "Pulsera Girasol"
 sku: "ZL-012"
 categoria: "pulseras"

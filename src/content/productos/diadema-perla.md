@@ -1,4 +1,5 @@
 ---
+imagen: "/img/diadema-perla.webp"
 nombre: "Diadema Perla"
 sku: "ZL-009"
 categoria: "accesorios"

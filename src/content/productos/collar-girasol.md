@@ -1,4 +1,5 @@
 ---
+imagen: "/img/collar-girasol.webp"
 nombre: "Collar Girasol"
 sku: "ZL-001"
 categoria: "collares"

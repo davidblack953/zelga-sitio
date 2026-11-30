@@ -1,4 +1,5 @@
 ---
+imagen: "/img/tobillera-marea.webp"
 nombre: "Tobillera Marea"
 sku: "ZL-007"
 categoria: "pulseras"

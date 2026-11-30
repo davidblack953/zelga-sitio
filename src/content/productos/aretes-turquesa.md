@@ -1,4 +1,5 @@
 ---
+imagen: "/img/aretes-turquesa.webp"
 nombre: "Aretes Turquesa"
 sku: "ZL-002"
 categoria: "aretes"

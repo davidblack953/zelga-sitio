@@ -1,4 +1,5 @@
 ---
+imagen: "/img/gargantilla-perla.webp"
 nombre: "Gargantilla Perla"
 sku: "ZL-006"
 categoria: "collares"

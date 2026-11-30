@@ -17,8 +17,27 @@ npm run dev      # http://localhost:4321
 
 Hace falta **Node 22.23.4 o más nuevo** (`node -v` para ver cuál tenés).
 Si no lo tenés, se baja de [nodejs.org](https://nodejs.org) — la versión LTS.
+Para el panel de administración hace falta además **git** ([git-scm.com](https://git-scm.com)).
 
 ## El panel de administración
+
+### Primero: inicializar el repositorio (una sola vez)
+
+El panel exige que la carpeta sea la raíz de un repositorio git — comprueba
+que exista `.git/` y, si no está, dice que la carpeta seleccionada no es un
+repositorio. Desde la carpeta del proyecto:
+
+```sh
+git init -b main
+git add .
+git commit -m "Sitio inicial"
+```
+
+Hace falta tener git instalado ([git-scm.com](https://git-scm.com), en Windows
+el instalador deja todo listo). Igual se va a necesitar más adelante para
+publicar el sitio.
+
+### Después: abrir el panel
 
 Con `npm run dev` corriendo, abrí **http://localhost:4321/admin/** en **Chrome
 o Edge** y elegí **«Work with Local Repository»**. El navegador va a pedir

@@ -1,4 +1,5 @@
 ---
+imagen: "/img/argollas-sol.webp"
 nombre: "Argollas Sol"
 sku: "ZL-010"
 categoria: "aretes"

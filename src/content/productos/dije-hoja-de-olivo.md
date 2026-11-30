@@ -1,4 +1,5 @@
 ---
+imagen: "/img/dije-hoja-de-olivo.webp"
 nombre: "Dije Hoja de Olivo"
 sku: "ZL-008"
 categoria: "collares"

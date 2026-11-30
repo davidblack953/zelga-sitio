@@ -1,4 +1,5 @@
 ---
+imagen: "/img/set-de-prendedores.webp"
 nombre: "Set de prendedores"
 sku: "ZL-005"
 categoria: "accesorios"

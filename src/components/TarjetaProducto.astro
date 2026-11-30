@@ -21,7 +21,7 @@ const tieneOpciones = p.data.opciones.length > 0;
     <p class="cat">{categoria}</p>
   </hgroup>
 
-  <p class="detalle">{p.data.detalle}</p>
+  {p.data.detalle ? <p class="detalle">{p.data.detalle}</p> : <p class="detalle"></p>}
 
   <footer>
     <span class="precio">{money(p.data.precio)}</span>
@@ -34,7 +34,7 @@ const tieneOpciones = p.data.opciones.length > 0;
         type="button"
         class="b-contorno"
         data-agregar
-        data-sku={p.data.sku}
+        data-sku={p.data.sku ?? p.id}
         data-nombre={p.data.nombre}
         data-precio={p.data.precio}
         data-url={url}

@@ -1,4 +1,5 @@
 ---
+imagen: "/img/pulsera-olivo.webp"
 nombre: "Pulsera Olivo"
 sku: "ZL-003"
 categoria: "pulseras"

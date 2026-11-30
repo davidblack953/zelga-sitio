@@ -478,8 +478,16 @@ button, .boton {
   margin-block-start: 2.25rem;
 }
 
-.hero-foto { --ratio: 4 / 5; block-size: 100%; }
-@media (min-width: 60rem) { .hero-foto { --ratio: auto; } }
+/* En una sola columna la foto va primero: una tienda de joyería cuya
+   primera pantalla no tiene joyas desperdicia el único golpe de vista.
+   Cuadrada para que la pieza entre entera y aún quede sitio al titular.
+   La figura no contiene nada enfocable, así que reordenarla no altera
+   el recorrido por teclado ni el orden de lectura del titular. */
+.hero-foto { --ratio: 1; block-size: 100%; order: -1; }
+
+@media (min-width: 60rem) {
+  .hero-foto { --ratio: auto; order: 0; }
+}
 
 .marcas {
   display: flex;

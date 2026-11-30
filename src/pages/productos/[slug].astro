@@ -90,7 +90,7 @@ const relacionados = [...mismos, ...completar];
           <div class="descripcion"><Content /></div>
 
           <form id="form-agregar"
-                data-sku={d.sku}
+                data-sku={d.sku ?? p.id}
                 data-nombre={d.nombre}
                 data-precio={d.precio}
                 data-url={`/productos/${p.id}/`}
@@ -125,9 +125,9 @@ const relacionados = [...mismos, ...completar];
           <p class="nota">Se aparta al confirmar por WhatsApp. No se cobra en línea.</p>
 
           <dl class="especificaciones">
-            <dt>Código</dt><dd>{d.sku}</dd>
-            <dt>Material</dt><dd>{d.material}</dd>
-            <dt>Medida</dt><dd>{d.medida}</dd>
+            {d.sku && <><dt>Código</dt><dd>{d.sku}</dd></>}
+            {d.material && <><dt>Material</dt><dd>{d.material}</dd></>}
+            {d.medida && <><dt>Medida</dt><dd>{d.medida}</dd></>}
             <dt>Disponibilidad</dt><dd>{d.stock > 3 ? 'En existencia' : d.stock > 0 ? `Últimas ${d.stock} piezas` : 'Agotado'}</dd>
           </dl>
         </div>
