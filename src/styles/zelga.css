@@ -234,11 +234,12 @@ a { color: inherit; }
    proporción entre en la cabecera sin empujar la fila. */
 .logo-img {
   display: block;
-  block-size: 2.4rem;
+  block-size: 2.9rem;
   inline-size: auto;
   max-inline-size: 12rem;
   object-fit: contain;
 }
+.logo-texto { display: inline-flex; align-items: baseline; gap: .55rem; }
 .logo-oscuro { display: none; }
 
 @media (prefers-color-scheme: dark) {

@@ -12,14 +12,13 @@ const { logo, logoOscuro, tienda } = ajustes as Record<string, string>;
 <header class="site-header">
   <div class="header-inner envoltura">
     <a class="site-logo" href="/" aria-label={`${tienda}, ir al inicio`}>
-      {logo ? (
+      {logo && (
         <>
-          <img src={logo} alt={tienda} class="logo-img logo-claro" width="320" height="80" />
-          {logoOscuro && <img src={logoOscuro} alt="" class="logo-img logo-oscuro" width="320" height="80" aria-hidden="true" />}
+          <img src={logo} alt="" class="logo-img logo-claro" width="256" height="256" aria-hidden="true" />
+          {logoOscuro && <img src={logoOscuro} alt="" class="logo-img logo-oscuro" width="256" height="256" aria-hidden="true" />}
         </>
-      ) : (
-        <><span>Zel<b>ga</b></span> <small>online store</small></>
       )}
+      <span class="logo-texto"><span>Zel<b>ga</b></span> <small>online store</small></span>
     </a>
 
     <span class="espacio"></span>
