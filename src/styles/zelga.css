@@ -180,7 +180,7 @@ a { color: inherit; }
   color: var(--texto-suave);
 }
 
-.display-xl { font-size: clamp(2.9rem, 1.6rem + 5.4vw, 6.75rem); }
+.display-xl { font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.6rem); }
 .display-l  { font-size: clamp(2.1rem, 1.5rem + 2.9vw, 4.4rem); }
 .display-m  { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem); }
 
@@ -459,7 +459,7 @@ button, .boton {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: clamp(2.5rem, 7vw, 6rem);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
   /* Alinea con la envoltura y deja que la foto sangre al borde */
   padding-inline: var(--margen);
   padding-inline-start: max(var(--margen), calc((100vw - var(--ancho)) / 2 + var(--margen)));
@@ -490,8 +490,11 @@ button, .boton {
    el recorrido por teclado ni el orden de lectura del titular. */
 .hero-foto { --ratio: 1; block-size: 100%; order: -1; }
 
+/* La portada debe caber en pantalla: si la foto manda su alto natural,
+   empuja los botones fuera del primer golpe de vista. Se limita y el
+   object-fit: cover de .foto hace el recorte. */
 @media (min-width: 60rem) {
-  .hero-foto { --ratio: auto; order: 0; }
+  .hero-foto { --ratio: auto; order: 0; max-block-size: min(82vh, 42rem); }
 }
 
 .marcas {
