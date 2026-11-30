@@ -170,6 +170,16 @@ collections:
         file: src/data/ajustes.json
         fields:
           - { label: Nombre de la tienda, name: tienda, widget: string }
+          - label: Logo
+            name: logo
+            widget: image
+            required: false
+            hint: Si lo deja vacío se muestra el nombre escrito. Mejor en PNG o SVG con fondo transparente.
+          - label: Logo para fondo oscuro
+            name: logoOscuro
+            widget: image
+            required: false
+            hint: Opcional. Solo si el logo normal no se ve bien sobre negro.
           - label: Número de WhatsApp
             name: whatsapp
             widget: string

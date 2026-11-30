@@ -1,11 +1,26 @@
 ---
+import ajustes from '../data/ajustes.json';
+
 const ruta = Astro.url.pathname;
 const actual = (href: string) =>
   href === '/' ? ruta === '/' : ruta.startsWith(href) ? true : undefined;
+
+/* Si hay logo cargado se usa la imagen; si no, el nombre escrito.
+   El logo para fondo oscuro es opcional: sin él se usa el mismo en ambos modos. */
+const { logo, logoOscuro, tienda } = ajustes as Record<string, string>;
 ---
 <header class="site-header">
   <div class="header-inner envoltura">
-    <a class="site-logo" href="/"><span>Zel<b>ga</b></span> <small>online store</small></a>
+    <a class="site-logo" href="/" aria-label={`${tienda}, ir al inicio`}>
+      {logo ? (
+        <>
+          <img src={logo} alt={tienda} class="logo-img logo-claro" width="320" height="80" />
+          {logoOscuro && <img src={logoOscuro} alt="" class="logo-img logo-oscuro" width="320" height="80" aria-hidden="true" />}
+        </>
+      ) : (
+        <><span>Zel<b>ga</b></span> <small>online store</small></>
+      )}
+    </a>
 
     <span class="espacio"></span>
 
