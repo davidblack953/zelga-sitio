@@ -10,7 +10,7 @@ const todos = (await getCollection('productos', (p) => p.data.publicado))
   .sort((a, b) => a.data.orden - b.data.orden);
 
 const destacados = todos.slice(0, 3);
-const resto = todos.slice(3, 6);
+const resto = todos.slice(3, 7);
 const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).length;
 ---
 <Base titulo="Joyería y accesorios" descripcion={portada.bajada}>
@@ -76,7 +76,7 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
       </ul>
 
       {resto.length > 0 && (
-        <ul class="rejilla" style="margin-block-start: clamp(1.5rem, 3vw, 2.5rem)">
+        <ul class="rejilla rejilla-cuatro" style="margin-block-start: clamp(1.5rem, 3vw, 2.5rem)">
           {resto.map((p) => <li><TarjetaProducto p={p} /></li>)}
         </ul>
       )}

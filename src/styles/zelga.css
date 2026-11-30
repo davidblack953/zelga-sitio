@@ -58,7 +58,7 @@
 
   --radio: 3px;
   --alto-cabecera: 4.5rem;
-  --ancho: 78rem;
+  --ancho: 120rem;
 
   --display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --texto-fuente: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -671,6 +671,24 @@ button, .boton {
   .editorial > li:first-child .card > .foto { --ratio: auto; min-block-size: 22rem; }
   .editorial > li:first-child .card h3 { font-size: clamp(2rem, 1.5rem + 1.6vw, 3.1rem); }
   .editorial > li:first-child .card .detalle { font-size: 1.0625rem; max-inline-size: 42ch; }
+}
+
+/* Pantallas anchas: la destacada y las dos chicas en una sola fila,
+   con las chicas en vertical. Se les cambia el nombre de contenedor
+   para que la consulta "tarjeta" no las pase a foto lateral. */
+@media (min-width: 90rem) {
+  .editorial { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto; }
+  .editorial > li:first-child { grid-row: auto; }
+  .editorial > li:not(:first-child) { container-name: chica; }
+  /* Foto apaisada: con el ancho doble y proporción 16/10 queda a la
+     misma altura que las chicas (4/5) y no estira la fila. */
+  .editorial > li:first-child .card > .foto { --ratio: 16 / 10; min-block-size: 0; }
+}
+
+/* Debajo de los destacados van cuatro piezas: en cuatro columnas
+   llenan la fila en vez de dejar huecos a la derecha. */
+@media (min-width: 72rem) {
+  .rejilla-cuatro { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ---------- 11. Filtros ---------- */
