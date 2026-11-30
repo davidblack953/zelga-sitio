@@ -4,7 +4,9 @@
 # se abre /admin en Chrome o Edge, se elige el repositorio local y el panel
 # escribe directo en los archivos del proyecto.
 #
-# Al publicar el sitio, cambiar "repo" por el repositorio real.
+# Publicado (Cloudflare Pages): entrar a /admin y elegir "Sign In Using
+# Access Token" con un token de GitHub que solo tenga acceso a este repo.
+# Cada cambio guardado hace un commit y Cloudflare vuelve a publicar solo.
 
 backend:
   name: github
