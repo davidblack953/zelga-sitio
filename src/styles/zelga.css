@@ -27,14 +27,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Sacramento";
-  src: url("/fonts/sacramento.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Inter Variable";
   src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
   font-weight: 100 900;
@@ -69,7 +61,6 @@
   --ancho: 78rem;
 
   --display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --manuscrita: "Sacramento", "Brush Script MT", cursive;
   --texto-fuente: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -240,9 +231,9 @@ a { color: inherit; }
    proporción entre en la cabecera sin empujar la fila. */
 .logo-img {
   display: block;
-  block-size: 2.9rem;
+  block-size: 3.15rem;
   inline-size: auto;
-  max-inline-size: 12rem;
+  max-inline-size: 13rem;
   object-fit: contain;
 }
 .logo-oscuro { display: none; }
@@ -250,17 +241,6 @@ a { color: inherit; }
 @media (prefers-color-scheme: dark) {
   .site-logo:has(.logo-oscuro) .logo-claro { display: none; }
   .site-logo .logo-oscuro { display: block; }
-}
-
-/* Nombre al lado del emblema. La manuscrita baja mucho el trazo de la "g",
-   por eso va centrada con el emblema y sin renglón debajo. */
-.logo-nombre {
-  font-family: var(--manuscrita);
-  font-size: 1.7rem;
-  line-height: 1;
-  letter-spacing: .01em;
-  color: var(--cafe);
-  translate: 0 -.1em;
 }
 
 .site-nav { display: flex; align-items: center; }
