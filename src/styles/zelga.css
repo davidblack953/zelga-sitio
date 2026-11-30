@@ -446,9 +446,15 @@ button, .boton {
 .seccion-cabeza p { color: var(--texto-suave); max-inline-size: 44ch; margin-block-start: .85rem; }
 
 /* ---------- 8. Portada ---------- */
+/* La portada respeta el mismo contenedor que la cabecera y las demás
+   secciones. Si sangra al borde, en pantallas anchas la foto sobresale
+   cientos de píxeles por la derecha mientras el resto queda centrado. */
 .hero {
   display: grid;
   align-items: stretch;
+  inline-size: 100%;
+  max-inline-size: var(--ancho);
+  margin-inline: auto;
   border-block-end: 1px solid var(--linea);
 }
 @media (min-width: 60rem) {
@@ -460,9 +466,7 @@ button, .boton {
   flex-direction: column;
   justify-content: center;
   padding-block: clamp(2.25rem, 4.5vw, 4rem);
-  /* Alinea con la envoltura y deja que la foto sangre al borde */
   padding-inline: var(--margen);
-  padding-inline-start: max(var(--margen), calc((100vw - var(--ancho)) / 2 + var(--margen)));
 }
 @media (min-width: 60rem) {
   .hero-texto { padding-inline-end: clamp(2rem, 5vw, 4.5rem); }
