@@ -8,7 +8,7 @@
 
 backend:
   name: github
-  repo: usuario/zelga-sitio
+  repo: davidblack953/zelga-sitio
   branch: main
 
 media_folder: public/img

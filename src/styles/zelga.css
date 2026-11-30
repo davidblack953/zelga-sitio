@@ -27,6 +27,14 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Sacramento";
+  src: url("/fonts/sacramento.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Inter Variable";
   src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
   font-weight: 100 900;
@@ -61,6 +69,7 @@
   --ancho: 78rem;
 
   --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --manuscrita: "Sacramento", "Brush Script MT", cursive;
   --texto-fuente: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -221,16 +230,13 @@ a { color: inherit; }
 
 .site-logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: .55rem;
-  font-family: var(--display);
-  font-size: 1.65rem;
-  letter-spacing: -.02em;
+  align-items: center;
+  gap: .6rem;
   text-decoration: none;
+  color: inherit;
 }
-.site-logo b { font-weight: 400; }
 
-/* Logo cargado desde el panel. Se limita por alto para que cualquier
+/* Emblema cargado desde el panel. Se limita por alto para que cualquier
    proporción entre en la cabecera sin empujar la fila. */
 .logo-img {
   display: block;
@@ -239,20 +245,22 @@ a { color: inherit; }
   max-inline-size: 12rem;
   object-fit: contain;
 }
-.logo-texto { display: inline-flex; align-items: baseline; gap: .55rem; }
 .logo-oscuro { display: none; }
 
 @media (prefers-color-scheme: dark) {
   .site-logo:has(.logo-oscuro) .logo-claro { display: none; }
   .site-logo .logo-oscuro { display: block; }
 }
-.site-logo small {
-  font-family: var(--texto-fuente);
-  font-size: .5625rem;
-  font-weight: 600;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--texto-suave);
+
+/* Nombre al lado del emblema. La manuscrita baja mucho el trazo de la "g",
+   por eso va centrada con el emblema y sin renglón debajo. */
+.logo-nombre {
+  font-family: var(--manuscrita);
+  font-size: 1.7rem;
+  line-height: 1;
+  letter-spacing: .01em;
+  color: var(--cafe);
+  translate: 0 -.1em;
 }
 
 .site-nav { display: flex; align-items: center; }
