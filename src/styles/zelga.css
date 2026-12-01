@@ -767,6 +767,57 @@ button, .boton {
   }
 }
 
+/* Segunda foto al pasar el mouse (solo con mouse: en pantallas táctiles
+   no hay "pasar por encima"). Es un fundido, así que no depende del
+   ajuste de reducir movimiento. */
+.foto > .foto-alterna { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease, scale .5s cubic-bezier(.2, .6, .2, 1); }
+@media (hover: hover) {
+  .card:has(a.card-link:hover) > .foto > .foto-alterna { opacity: 1; }
+}
+
+/* Brillo en las etiquetas que pone la dueña ("Más vendido", "Nuevo").
+   Pasa tres veces y se detiene: no queda nada moviéndose sin fin. */
+.etiqueta-brillo { overflow: clip; }
+.etiqueta-brillo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -120% 0;
+  background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, var(--girasol) 45%, white) 50%, transparent 80%);
+  opacity: .7;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes brillo { 0% { translate: -120% 0; } 30%, 100% { translate: 120% 0; } }
+  .etiqueta-brillo::after { animation: brillo 3.2s ease-in-out 1.2s 3; }
+}
+
+/* Cabecera que se achica al bajar: menos alto, logo más chico y una sombra. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes cabecera-chica {
+      to { min-block-size: calc(var(--alto-cabecera) - 1.1rem); box-shadow: 0 6px 18px -12px rgb(0 0 0 / .35); }
+    }
+    @keyframes logo-chico { to { scale: .8; } }
+    .header-inner {
+      animation: cabecera-chica linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 140px;
+    }
+    .site-logo {
+      transform-origin: left center;
+      animation: logo-chico linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 140px;
+    }
+  }
+}
+
+/* Entre páginas: la cabecera se queda quieta y la foto del producto
+   viaja de la tarjeta a la ficha. */
+.site-header { view-transition-name: cabecera; }
+::view-transition-group(*) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
 /* ---------- 11. Filtros ---------- */
 .catalogo { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 @media (min-width: 58rem) { .catalogo { grid-template-columns: 15rem 1fr; } }
@@ -924,10 +975,14 @@ select { appearance: none; padding-inline-end: 2.25rem; }
 .miniaturas label .foto { --ratio: 1; }
 .mini:has(input:checked) label { outline-color: var(--tinta); }
 .mini:has(input:focus-visible) label { outline: 2px solid var(--girasol); }
-.galeria .vista-1, .galeria .vista-2, .galeria .vista-3 { display: none; }
+/* Con varias fotos se muestra la elegida; con una sola, siempre visible. */
+.galeria:has(.miniaturas) :is(.vista-1, .vista-2, .vista-3, .vista-4, .vista-5, .vista-6) { display: none; }
 .galeria:has(#vista-1:checked) .vista-1,
 .galeria:has(#vista-2:checked) .vista-2,
-.galeria:has(#vista-3:checked) .vista-3 { display: block; }
+.galeria:has(#vista-3:checked) .vista-3,
+.galeria:has(#vista-4:checked) .vista-4,
+.galeria:has(#vista-5:checked) .vista-5,
+.galeria:has(#vista-6:checked) .vista-6 { display: block; }
 
 .ficha-producto { display: grid; gap: 1.35rem; }
 .ficha-producto h1 { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.8rem); }

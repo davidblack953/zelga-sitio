@@ -9,11 +9,14 @@ const { p } = Astro.props;
 const url = `/productos/${p.id}/`;
 const insignia = p.data.etiqueta || (p.data.stock > 0 && p.data.stock <= 3 ? `Últimas ${p.data.stock}` : '');
 const categoria = categorias.find((c) => c.id === p.data.categoria)?.nombre ?? p.data.categoria;
+const segunda = p.data.fotos?.[0];
+const brilla = Boolean(p.data.etiqueta);
 const tieneOpciones = p.data.opciones.length > 0;
 ---
 <article class="card">
-  <Foto imagen={p.data.imagen} arte={p.data.arte} alt={p.data.nombre}>
-    {insignia && <p class="etiqueta">{insignia}</p>}
+  <Foto imagen={p.data.imagen} arte={p.data.arte} alt={p.data.nombre} transicion={`foto-${p.id}`}>
+    {segunda && <img class="foto-alterna" src={segunda} alt="" loading="lazy" decoding="async" width="1200" height="1500" />}
+    {insignia && <p class:list={['etiqueta', { 'etiqueta-brillo': brilla }]}>{insignia}</p>}
   </Foto>
 
   <hgroup>

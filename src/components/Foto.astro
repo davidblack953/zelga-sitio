@@ -14,10 +14,13 @@ interface Props {
   ratio?: string;
   clase?: string;
   prioridad?: boolean;
+  /** Nombre para la transición entre páginas (la foto "viaja" de la tarjeta a la ficha). */
+  transicion?: string;
 }
-const { imagen, arte = 'dije', alt = '', ratio, clase, prioridad = false } = Astro.props;
+const { imagen, arte = 'dije', alt = '', ratio, clase, prioridad = false, transicion } = Astro.props;
+const estilo = [ratio && `--ratio: ${ratio}`, transicion && `view-transition-name: ${transicion}`].filter(Boolean).join('; ') || undefined;
 ---
-<figure class:list={['foto', clase]} style={ratio ? `--ratio: ${ratio}` : undefined}>
+<figure class:list={['foto', clase]} style={estilo}>
   {imagen
     ? <img
         src={imagen}

@@ -25,11 +25,10 @@ const MUESTRAS: Record<string, string> = {
   'Oro rosa': '#d9a08a', 'Arena': '#ddc9a8', 'Girasol': '#d99b1c',
 };
 
-const VISTAS = [
-  { nombre: 'Vista de frente', transform: 'none' },
-  { nombre: 'Vista en detalle', transform: 'scale(1.35) rotate(-6deg)' },
-  { nombre: 'Vista completa', transform: 'scale(.78)' },
-];
+/* La galería muestra las fotos reales: la principal y las de "Más fotos".
+   Sin foto, una sola vista con la ilustración. Máximo 6 (hay CSS para 6). */
+const VISTAS = [d.imagen, ...(d.fotos ?? [])].filter(Boolean).slice(0, 6) as string[];
+if (!VISTAS.length) VISTAS.push(undefined as unknown as string);
 
 const todos = await getCollection('productos', (x) => x.data.publicado);
 const mismos = todos.filter((x) => x.data.categoria === d.categoria && x.id !== p.id).slice(0, 4);
@@ -53,31 +52,33 @@ const relacionados = [...mismos, ...completar];
       <div class="producto">
         <div class="galeria" id="galeria">
           <div class="galeria-marco">
-            {VISTAS.map((v, i) => (
+            {VISTAS.map((foto, i) => (
               <Foto
-                imagen={d.imagen}
+                imagen={foto}
                 arte={d.arte}
-                alt={`${d.nombre}. ${v.nombre}.`}
+                alt={VISTAS.length > 1 ? `${d.nombre}. Foto ${i + 1} de ${VISTAS.length}.` : d.nombre}
                 clase={`vista-${i + 1}`}
                 ratio="4 / 5"
+                prioridad={i === 0}
+                transicion={i === 0 ? `foto-${p.id}` : undefined}
               />
             ))}
           </div>
 
-          <fieldset>
-            <legend class="visually-hidden">Vistas del producto</legend>
+          {VISTAS.length > 1 && <fieldset>
+            <legend class="visually-hidden">Fotos del producto</legend>
             <div class="miniaturas">
-              {VISTAS.map((v, i) => (
+              {VISTAS.map((foto, i) => (
                 <div class="mini">
                   <input type="radio" name="vista" id={`vista-${i + 1}`} checked={i === 0} />
                   <label for={`vista-${i + 1}`}>
-                    <Foto imagen={d.imagen} arte={d.arte} alt="" ratio="1" />
-                    <span class="visually-hidden">{v.nombre}</span>
+                    <Foto imagen={foto} arte={d.arte} alt="" ratio="1" />
+                    <span class="visually-hidden">Foto {i + 1}</span>
                   </label>
                 </div>
               ))}
             </div>
-          </fieldset>
+          </fieldset>}
         </div>
 
         <div class="ficha-producto">

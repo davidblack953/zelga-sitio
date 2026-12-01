@@ -18,6 +18,7 @@ const productos = defineCollection({
     stock: z.number().default(1),
     etiqueta: z.string().optional(),
     imagen: z.string().optional(),
+    fotos: z.array(z.string()).default([]),
     arte: z.string().default('dije'),
     opciones: z.array(z.string()).default([]),
     tipoOpcion: z.enum(['color', 'talla']).default('color'),

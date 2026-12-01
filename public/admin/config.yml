@@ -47,6 +47,13 @@ collections:
         required: false
         hint: Desde el teléfono puede tomarla en el momento.
 
+      - label: Más fotos (opcional)
+        name: fotos
+        widget: list
+        required: false
+        hint: Otros ángulos de la pieza. La primera aparece al pasar el mouse en la tienda.
+        field: { label: Foto, name: foto, widget: image }
+
       - label: Nombre
         name: nombre
         widget: string
