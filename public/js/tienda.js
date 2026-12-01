@@ -9,6 +9,21 @@ const rango = document.getElementById('max');
 const salida = document.getElementById('max-salida');
 
 const items = [...lista.children];
+const boton = document.getElementById('abrir-filtros');
+const nFiltros = document.getElementById('n-filtros');
+const ver = document.getElementById('ver-piezas');
+const barra = document.getElementById('barra-resultados');
+const enCelular = matchMedia('(max-width: 57.99rem)');
+
+/* En el celular el panel arranca cerrado para que lo primero que se vea
+   sean los productos. Sin JavaScript queda abierto, como siempre. */
+form.dataset.plegable = '';
+boton.hidden = false;
+function abrirPanel(abrir) {
+  boton.setAttribute('aria-expanded', String(abrir));
+  form.toggleAttribute('data-abierto', abrir);
+}
+boton.addEventListener('click', () => abrirPanel(boton.getAttribute('aria-expanded') !== 'true'));
 
 const params = new URLSearchParams(location.search);
 params.getAll('cat').forEach((c) => {
@@ -45,7 +60,16 @@ function aplicar() {
   }[orden.value];
   [...items].sort(clave).forEach((li) => lista.append(li));
 
-  cuenta.textContent = visibles === 1 ? '1 pieza' : `${visibles} piezas`;
+  const piezas = visibles === 1 ? '1 pieza' : `${visibles} piezas`;
+  const nombres = [...form.querySelectorAll('input[name="cat"]:checked')].map((c) => c.dataset.nombre);
+  const resumen = [...nombres];
+  if (q) resumen.push(`“${q}”`);
+  if (max < Number(rango.max)) resumen.push(`hasta $${max}`);
+  cuenta.textContent = resumen.length ? `${piezas} · ${resumen.join(', ')}` : piezas;
+
+  const activos = cats.size + (q ? 1 : 0) + (max < Number(rango.max) ? 1 : 0);
+  nFiltros.textContent = activos ? `(${activos})` : '';
+  ver.textContent = visibles ? `Ver ${piezas}` : 'Sin resultados';
   vacio.toggleAttribute('hidden', visibles > 0);
   lista.toggleAttribute('hidden', visibles === 0);
   sincronizarUrl();
@@ -66,7 +90,16 @@ form.addEventListener('input', (e) => { if (e.target === rango) pintarSalida(); 
 form.addEventListener('change', aplicar);
 orden.addEventListener('change', aplicar);
 /* El botón sigue funcionando sin JavaScript; con él, solo repinta. */
-form.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  aplicar();
+  /* En el celular: cierra el panel y lleva a los resultados. */
+  if (enCelular.matches) {
+    abrirPanel(false);
+    document.activeElement?.blur();
+    barra.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+});
 form.addEventListener('reset', () => setTimeout(() => { pintarSalida(); aplicar(); }));
 document.getElementById('limpiar-vacio').addEventListener('click', () => form.reset());
 

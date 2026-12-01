@@ -28,6 +28,10 @@ const cuantas = (id: string) => productos.filter((p) => p.data.categoria === id)
 
       <div class="catalogo">
         <search>
+          <button type="button" class="b-contorno boton-filtros" id="abrir-filtros"
+                  aria-expanded="false" aria-controls="filtros" hidden>
+            Filtrar <span class="n-filtros" id="n-filtros"></span>
+          </button>
           <form class="panel-filtros" id="filtros" method="GET" action="/tienda/" aria-labelledby="filtros-titulo">
             <h2 id="filtros-titulo">Filtros</h2>
 
@@ -41,7 +45,7 @@ const cuantas = (id: string) => productos.filter((p) => p.data.categoria === id)
               <legend>Categoría</legend>
               {categorias.filter((c) => cuantas(c.id) > 0).map((c) => (
                 <div class="opcion">
-                  <input type="checkbox" id={`cat-${c.id}`} name="cat" value={c.id} />
+                  <input type="checkbox" id={`cat-${c.id}`} name="cat" value={c.id} data-nombre={c.nombre} />
                   <label for={`cat-${c.id}`}>{c.nombre} ({cuantas(c.id)})</label>
                 </div>
               ))}
@@ -57,14 +61,14 @@ const cuantas = (id: string) => productos.filter((p) => p.data.categoria === id)
             </fieldset>
 
             <div class="acciones-filtro">
-              <button type="submit" class="b-primario">Aplicar</button>
+              <button type="submit" class="b-primario" id="ver-piezas">Aplicar</button>
               <button type="reset" class="b-contorno">Limpiar</button>
             </div>
           </form>
         </search>
 
         <div>
-          <div class="barra-resultados">
+          <div class="barra-resultados" id="barra-resultados">
             <p class="cuenta-resultados" id="cuenta-resultados" role="status">{productos.length} piezas</p>
             <div class="select-envoltura" style="max-inline-size: 14rem">
               <label class="visually-hidden" for="orden">Ordenar por</label>

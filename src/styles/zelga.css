@@ -774,6 +774,20 @@ select { appearance: none; padding-inline-end: 2.25rem; }
 
 .acciones-filtro { display: flex; flex-wrap: wrap; gap: .6rem; }
 
+/* Celular: filtros plegados detrás de un botón para que los productos
+   queden a la vista. En escritorio el panel siempre está abierto. */
+.boton-filtros { display: none; }
+.barra-resultados { scroll-margin-block-start: 5.5rem; }
+@media (max-width: 57.99rem) {
+  .boton-filtros { display: inline-flex; gap: .35rem; inline-size: 100%; justify-content: center; }
+  .panel-filtros[data-plegable]:not([data-abierto]) { display: none; }
+  .panel-filtros[data-abierto] { margin-block-start: 1rem; }
+  .panel-filtros[data-plegable] .acciones-filtro { position: sticky; inset-block-end: 0; padding-block: .75rem; background: var(--crema); }
+  .panel-filtros[data-plegable] .acciones-filtro .b-primario { flex: 1; }
+  /* El botón flotante de WhatsApp taparía "Limpiar" mientras se filtra. */
+  body:has(.panel-filtros[data-abierto]) .fab-whatsapp { display: none; }
+}
+
 .barra-resultados {
   display: flex;
   flex-wrap: wrap;
