@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@sveltia/cms": "^0.271.3",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "esbuild": "^0.27.7"
   },
   "devDependencies": {
     "@fontsource-variable/material-symbols-outlined": "^5.3.9",
