@@ -5,3 +5,4 @@ dist/
 # El panel se genera con "npm run admin" (lo hace npm install solo).
 public/admin/sveltia-cms.js
 public/admin/fonts/
+.wrangler/

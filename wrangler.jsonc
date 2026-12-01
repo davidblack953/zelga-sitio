@@ -1,0 +1,9 @@
+// Publicación en Cloudflare (Workers con archivos estáticos).
+// El nombre debe ser el mismo que el del proyecto en el panel de Cloudflare.
+{
+  "name": "zelga-sitio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
