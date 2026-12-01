@@ -24,9 +24,6 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
         <a class="boton b-primario" href="/tienda/">{portada.botonTexto}</a>
         <a class="boton b-enlace" href="#como-comprar">Cómo comprar</a>
       </div>
-      <ul class="marcas">
-        {portada.marcas.map((m) => <li>{m}</li>)}
-      </ul>
     </div>
 
     <Foto
@@ -36,6 +33,24 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
       clase="hero-foto"
       prioridad={true}
     />
+  </section>
+
+  <!-- Franja en movimiento. Los lectores de pantalla leen la lista oculta;
+       la pista animada es decorativa y se repite para que el lazo no corte. -->
+  <section class="franja" aria-label="Lo que ofrecemos">
+    <ul class="visually-hidden">
+      {portada.marcas.map((m) => <li>{m}</li>)}
+    </ul>
+    <div class="franja-pista" aria-hidden="true">
+      {[0, 1].map(() => (
+        <div class="franja-grupo">
+          {[0, 1, 2].flatMap(() => portada.marcas).map((m) => (
+            <span class="franja-item">{m}<span class="franja-sep">✦</span></span>
+          ))}
+        </div>
+      ))}
+    </div>
+    <button type="button" class="franja-pausa" id="franja-pausa">Pausar</button>
   </section>
 
   <section class="seccion">
@@ -105,4 +120,16 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
     </div>
   </section>
 
+  <script is:inline>
+    /* Pausa de la franja (WCAG 2.2.2: todo lo que se mueve solo
+       más de 5 segundos necesita una forma de detenerlo). */
+    (() => {
+      const b = document.getElementById('franja-pausa');
+      const f = b?.closest('.franja');
+      b?.addEventListener('click', () => {
+        const pausada = f.toggleAttribute('data-pausada');
+        b.textContent = pausada ? 'Reanudar' : 'Pausar';
+      });
+    })();
+  </script>
 </Base>
