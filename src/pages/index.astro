@@ -12,13 +12,19 @@ const todos = (await getCollection('productos', (p) => p.data.publicado))
 const destacados = todos.slice(0, 3);
 const resto = todos.slice(3, 7);
 const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).length;
+/* Foto de cada categoría: la de su primer producto con foto. */
+const fotoDe = (id: string) => todos.find((p) => p.data.categoria === id && p.data.imagen)?.data.imagen;
+const conFoto = todos.filter((p) => p.data.imagen);
 ---
 <Base titulo="Joyería y accesorios" descripcion={portada.bajada}>
 
   <section class="hero">
     <div class="hero-texto">
       <p class="kicker">{portada.kicker}</p>
-      <h1 class="display-xl">{portada.titulo}<br /><span class="cursiva">{portada.tituloCursiva}</span></h1>
+      <h1 class="display-xl titular-versos">
+        <span class="verso"><span>{portada.titulo}</span></span>
+        <span class="verso"><span class="cursiva">{portada.tituloCursiva}</span></span>
+      </h1>
       <p class="bajada">{portada.bajada}</p>
       <div class="acciones">
         <a class="boton b-primario" href="/tienda/">{portada.botonTexto}</a>
@@ -35,20 +41,37 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
     />
   </section>
 
-  <!-- Franja en movimiento. Los lectores de pantalla leen la lista oculta;
-       la pista animada es decorativa y se repite para que el lazo no corte. -->
-  <section class="franja" aria-label="Lo que ofrecemos">
+  <!-- Dos franjas cruzadas en movimiento. Los lectores de pantalla leen la
+       lista oculta; las pistas animadas son decorativas y se repiten para
+       que el lazo no corte. -->
+  <section class="franjas" aria-label="Lo que ofrecemos">
     <ul class="visually-hidden">
       {portada.marcas.map((m) => <li>{m}</li>)}
     </ul>
-    <div class="franja-pista" aria-hidden="true">
-      {[0, 1].map(() => (
-        <div class="franja-grupo">
-          {[0, 1, 2].flatMap(() => portada.marcas).map((m) => (
-            <span class="franja-item">{m}<span class="franja-sep">✦</span></span>
-          ))}
-        </div>
-      ))}
+    <div class="franja franja-texto" aria-hidden="true">
+      <div class="franja-pista">
+        {[0, 1].map(() => (
+          <div class="franja-grupo">
+            {[0, 1, 2].flatMap(() => portada.marcas).map((m) => (
+              <span class="franja-item">{m}<span class="franja-sep">✦</span></span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="franja franja-fotos" aria-hidden="true">
+      <div class="franja-pista">
+        {[0, 1].map(() => (
+          <div class="franja-grupo">
+            {conFoto.map((p) => (
+              <span class="franja-item">
+                <img src={p.data.imagen} alt="" width="96" height="96" loading="lazy" decoding="async" />
+                {p.data.nombre}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
     <button type="button" class="franja-pausa" id="franja-pausa">Pausar</button>
   </section>
@@ -66,13 +89,48 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
       <ul class="categorias">
         {categorias.map((c) => (
           <li class="categoria">
-            <h3><a href={`/tienda/?cat=${c.id}`}>{c.nombre}</a></h3>
+            <Foto imagen={fotoDe(c.id)} arte="dije" alt="" clase="categoria-foto" ratio="3 / 4" />
+            <h3><a href={`/tienda/?cat=${c.id}`}>{c.nombre}<span class="flecha" aria-hidden="true">→</span></a></h3>
             <p>{c.nota}</p>
             <p class="pista">{cuantas(c.id)} {cuantas(c.id) === 1 ? 'pieza' : 'piezas'}</p>
           </li>
         ))}
       </ul>
     </div>
+  </section>
+
+  <section class="seccion seccion-carrusel">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <div>
+          <span class="kicker">La colección</span>
+          <h2 class="display-l">Deslizá y elegí</h2>
+          <p>Todas las piezas en un solo recorrido. Tocá la que te guste para verla de cerca.</p>
+        </div>
+        <a class="boton b-enlace" href="/tienda/">Ver catálogo</a>
+      </div>
+    </div>
+
+    <section class="carrusel" data-carrusel aria-roledescription="carrusel" aria-label="La colección">
+      <div class="carrusel-controles">
+        <button type="button" class="carrusel-boton" data-direction="previous" aria-label="Pieza anterior"><span aria-hidden="true">←</span></button>
+        <button type="button" class="carrusel-boton" data-direction="next" aria-label="Pieza siguiente"><span aria-hidden="true">→</span></button>
+      </div>
+      <div class="carrusel-pista" tabindex="0" role="group" aria-label="Piezas">
+        {todos.map((p, i) => (
+          <div class="carrusel-slide" role="group" aria-roledescription="pieza"
+               aria-label={`${i + 1} de ${todos.length}`} data-marker-name={`Ir a ${p.data.nombre}`}>
+            <a class="carrusel-tarjeta" href={`/productos/${p.id}/`}>
+              <Foto imagen={p.data.imagen} arte={p.data.arte} alt="" ratio="4 / 5" />
+              <span class="carrusel-nombre">{p.data.nombre}</span>
+              <span class="carrusel-precio">${p.data.precio.toFixed(2)}</span>
+            </a>
+          </div>
+        ))}
+      </div>
+      <p class="visually-hidden" role="status" aria-live="polite"></p>
+      <nav class="carrusel-marcadores" aria-label="Elegir pieza"></nav>
+    </section>
   </section>
 
   <section class="seccion">
@@ -125,11 +183,12 @@ const cuantas = (id: string) => todos.filter((p) => p.data.categoria === id).len
        más de 5 segundos necesita una forma de detenerlo). */
     (() => {
       const b = document.getElementById('franja-pausa');
-      const f = b?.closest('.franja');
+      const f = b?.closest('.franjas');
       b?.addEventListener('click', () => {
         const pausada = f.toggleAttribute('data-pausada');
         b.textContent = pausada ? 'Reanudar' : 'Pausar';
       });
     })();
   </script>
+  <script type="module" src="/js/carrusel.js" slot="scripts"></script>
 </Base>

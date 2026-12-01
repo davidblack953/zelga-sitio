@@ -536,6 +536,13 @@ button, .boton {
 }
 .categoria:last-child { border-inline-end: 0; }
 .categoria h3 { font-size: 1.45rem; }
+.categoria-foto {
+  margin-block-end: .6rem;
+  border-radius: 999px 999px 0 0;   /* arco */
+}
+.categoria .flecha { display: inline-block; margin-inline-start: .4rem; font-family: var(--texto-fuente); font-size: 1rem; opacity: 0; translate: -.4rem 0; transition: opacity .3s ease, translate .3s ease; }
+.categoria:has(a:hover) .flecha, .categoria:has(a:focus-visible) .flecha { opacity: 1; translate: 0 0; }
+.categoria:has(a:hover) .categoria-foto > :is(img, svg) { scale: 1.07; }
 .categoria a { text-decoration: none; }
 .categoria a::after { content: ""; position: absolute; inset: 0; }
 .categoria p { font-size: .875rem; color: var(--texto-suave); }
@@ -695,15 +702,38 @@ button, .boton {
    Todo es decorativo: solo se activa si la persona no pidió reducir el
    movimiento, y sin soporte del navegador el sitio queda estático. */
 
-/* Franja en movimiento bajo la portada */
-.franja {
+/* Dos franjas cruzadas bajo la portada: una de texto y otra con fotos
+   de las piezas, inclinadas en sentidos opuestos y corriendo al revés. */
+.franjas {
   position: relative;
-  display: flex;
-  align-items: center;
+  display: grid;
+  /* Sin esto la columna crece al ancho de la pista animada (miles de px)
+     y las franjas se cruzan fuera de la pantalla. */
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.25rem, 6vw, 4.75rem);
   overflow: clip;
-  background: var(--cafe);
-  color: var(--crema);
-  border-block-end: 1px solid var(--linea);
+}
+.franja {
+  grid-area: 1 / 1;
+  inline-size: 112%;
+  margin-inline-start: -6%;
+  overflow: clip;
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / .45);
+}
+/* Las dos centradas en la misma fila: con giros opuestos se cruzan en X. */
+.franja-texto { z-index: 2; rotate: -2.4deg; align-self: center; background: var(--cafe); color: var(--crema); }
+.franja-fotos {
+  z-index: 1;
+  rotate: 2.4deg;
+  align-self: center;
+  background: var(--turquesa);
+  color: #fff;
+}
+/* En pantallas angostas el mismo ángulo casi no separa las franjas. */
+@media (max-width: 40rem) {
+  .franja-texto { rotate: -6deg; }
+  .franja-fotos { rotate: 6deg; }
+  .franjas { padding-block: 3.5rem 4.25rem; }
 }
 .franja-pista { display: flex; inline-size: max-content; }
 .franja-grupo { display: flex; flex-shrink: 0; }
@@ -719,28 +749,48 @@ button, .boton {
   text-transform: uppercase;
   white-space: nowrap;
 }
+.franja-fotos .franja-item { gap: .8rem; padding-block: .6rem; padding-inline-end: 2.4rem; letter-spacing: .14em; }
+.franja-fotos img {
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid color-mix(in oklab, #fff 70%, transparent);
+}
 .franja-sep { color: var(--girasol); font-size: .85rem; letter-spacing: 0; }
 .franja-pausa {
   display: none;
   position: absolute;
-  /* A la izquierda: a la derecha lo tapa el botón flotante de WhatsApp. */
-  inset-inline-start: 0;
-  inset-block: 0;
-  padding-inline: .9rem 2.4rem;
-  border: 0;
-  background: linear-gradient(to left, transparent, var(--cafe) 1.6rem);
-  color: inherit;
+  z-index: 3;
+  inset-block-end: .6rem;
+  inset-inline-start: var(--margen);
+  padding: .45rem .8rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  background: var(--crema);
+  color: var(--tinta);
   font: 600 .625rem/1 var(--texto-fuente);
   letter-spacing: .16em;
   text-transform: uppercase;
   cursor: pointer;
 }
-.franja-pausa:focus-visible { outline: 2px solid var(--girasol); outline-offset: -4px; }
+.franja-pausa:focus-visible { outline: 2px solid var(--girasol); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes franja-avanza { to { translate: -50% 0; } }
   .franja-pista { animation: franja-avanza 38s linear infinite; }
-  .franja:is(:hover, [data-pausada]) .franja-pista { animation-play-state: paused; }
+  .franja-fotos .franja-pista { animation-duration: 46s; animation-direction: reverse; }
+  .franjas:is(:hover, [data-pausada]) .franja-pista { animation-play-state: paused; }
   .franja-pausa { display: block; }
+}
+
+/* Titular: cada verso sube desde una máscara, como en revista. */
+.verso { display: block; overflow: clip; padding-block-end: .14em; margin-block-end: -.14em; }
+.verso > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes verso-sube { from { translate: 0 105%; } }
+  .hero-texto > .titular-versos { animation: none; }
+  .titular-versos .verso > span { animation: verso-sube 1s cubic-bezier(.2, .75, .15, 1) .1s backwards; }
+  .titular-versos .verso + .verso > span { animation-delay: .28s; }
 }
 
 /* Entrada de la portada: el texto sube y aparece en cascada,
@@ -817,6 +867,105 @@ button, .boton {
    viaja de la tarjeta a la ficha. */
 .site-header { view-transition-name: cabecera; }
 ::view-transition-group(*) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+/* ---------- Carrusel de la colección ----------
+   Desplazamiento nativo con snap al centro. La pieza del centro queda
+   de frente y las de los costados giran y se achican (efecto "coverflow"). */
+.seccion-carrusel { padding-block-end: clamp(2rem, 4vw, 3rem); }
+.carrusel { --slide: clamp(13rem, 62vw, 19rem); position: relative; }
+.carrusel-pista {
+  display: flex;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-inline: calc(50% - var(--slide) / 2);
+  padding-block: 1.5rem 1rem;
+  scrollbar-width: none;
+  touch-action: manipulation;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.carrusel-pista:focus-visible { outline: 2px solid var(--girasol); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) { .carrusel-pista { scroll-behavior: smooth; } }
+.carrusel-slide { flex: 0 0 var(--slide); scroll-snap-align: center; }
+.carrusel-tarjeta {
+  display: grid;
+  gap: .35rem;
+  text-decoration: none;
+  color: inherit;
+}
+.carrusel-tarjeta .foto { box-shadow: 0 22px 40px -26px rgb(0 0 0 / .55); }
+.carrusel-nombre { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; margin-block-start: .5rem; }
+.carrusel-precio { font-size: .875rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.carrusel-tarjeta:focus-visible { outline: 2px solid var(--girasol); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes coverflow {
+      0%   { transform: perspective(1000px) rotateY(-40deg) scale(.78); opacity: .5; }
+      50%  { transform: none; opacity: 1; }
+      100% { transform: perspective(1000px) rotateY(40deg) scale(.78); opacity: .5; }
+    }
+    .carrusel-slide {
+      animation: coverflow linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+.carrusel-controles {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--margen);
+  inset-block-start: calc(1.5rem + var(--slide) * 5 / 8);
+  translate: 0 -50%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.carrusel-boton {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  inline-size: 3.2rem;
+  block-size: 3.2rem;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--crema) 88%, transparent);
+  color: var(--tinta);
+  font-size: 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  backdrop-filter: blur(6px);
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.carrusel-boton:hover:not(:disabled) { background: var(--tinta); color: var(--crema); }
+.carrusel-boton:disabled { opacity: .35; cursor: default; }
+.carrusel-boton:focus-visible { outline: 2px solid var(--girasol); outline-offset: 3px; }
+
+.carrusel-marcadores { display: flex; justify-content: center; flex-wrap: wrap; gap: .15rem; margin-block-start: .5rem; }
+.carrusel-marcador {
+  /* 24 px de área táctil; el punto visible es más chico */
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.carrusel-marcador::before {
+  content: "";
+  inline-size: .5rem;
+  block-size: .5rem;
+  border-radius: 999px;
+  background: var(--linea-fuerte);
+  transition: inline-size .3s ease, background-color .3s ease;
+}
+/* Activo: más ancho (no solo otro color) */
+.carrusel-marcador[aria-current="true"]::before { inline-size: 1.4rem; background: var(--tinta); }
+.carrusel-marcador:focus-visible { outline: 2px solid var(--girasol); outline-offset: -2px; border-radius: 999px; }
 
 /* ---------- 11. Filtros ---------- */
 .catalogo { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
