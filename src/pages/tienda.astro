@@ -51,6 +51,17 @@ const cuantas = (id: string) => productos.filter((p) => p.data.categoria === id)
               ))}
             </fieldset>
 
+            {productos.some((p) => p.data.acero) && (
+              <fieldset>
+                <legend>Material</legend>
+                <div class="opcion">
+                  <input type="checkbox" id="acero" name="acero" value="1" />
+                  <label for="acero">Acero inoxidable ({productos.filter((p) => p.data.acero).length})</label>
+                </div>
+                <span class="pista">No se oxida ni pierde el color.</span>
+              </fieldset>
+            )}
+
             <fieldset>
               <legend>Precio</legend>
               <div class="campo">
@@ -85,6 +96,7 @@ const cuantas = (id: string) => productos.filter((p) => p.data.categoria === id)
             {productos.map((p) => (
               <li
                 data-cat={p.data.categoria}
+                data-acero={p.data.acero ? '1' : '0'}
                 data-precio={p.data.precio}
                 data-nombre={p.data.nombre}
                 data-orden={p.data.orden}

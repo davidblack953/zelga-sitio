@@ -21,7 +21,7 @@ const tieneOpciones = p.data.opciones.length > 0;
 
   <hgroup>
     <h3><a class="card-link" href={url}>{p.data.nombre}</a></h3>
-    <p class="cat">{categoria}</p>
+    <p class="cat">{categoria}{p.data.acero && <span class="sello-acero">Acero inoxidable</span>}</p>
   </hgroup>
 
   {p.data.detalle ? <p class="detalle">{p.data.detalle}</p> : <p class="detalle"></p>}

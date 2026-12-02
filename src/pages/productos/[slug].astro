@@ -88,6 +88,9 @@ const relacionados = [...mismos, ...completar];
           </div>
 
           <p class="precio-grande">{money(d.precio)}</p>
+          {d.acero && (
+            <p class="sello-ficha"><span class="sello-acero">Acero inoxidable</span> No se oxida ni pierde el color.</p>
+          )}
           <div class="descripcion"><Content /></div>
 
           <form id="form-agregar"

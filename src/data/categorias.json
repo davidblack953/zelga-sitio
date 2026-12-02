@@ -11,8 +11,8 @@
   },
   {
     "id": "pulseras",
-    "nombre": "Pulseras",
-    "nota": "Eslabones, hilo y tobilleras"
+    "nombre": "Pulseras y brazaletes",
+    "nota": "Eslabones, brazaletes rígidos y tobilleras"
   },
   {
     "id": "anillos",
@@ -23,5 +23,10 @@
     "id": "accesorios",
     "nombre": "Accesorios",
     "nota": "Para el cabello y más"
+  },
+  {
+    "id": "maquillaje",
+    "nombre": "Maquillaje",
+    "nota": "Labiales, rubores y más"
   }
 ]

@@ -5,6 +5,7 @@ categoria: "anillos"
 precio: 17.5
 detalle: "Banda trenzada en dos tonos."
 material: "Acero inoxidable bicolor"
+acero: true
 medida: "Tallas 6 a 9"
 stock: 11
 arte: "anillo"

@@ -6,6 +6,7 @@ categoria: "collares"
 precio: 19.5
 detalle: "Colgante de hoja con cadena fina."
 material: "Acero dorado"
+acero: true
 medida: "42 cm"
 stock: 7
 arte: "dije"

@@ -6,6 +6,7 @@ categoria: "anillos"
 precio: 16
 detalle: "Piedra facetada sobre banda delgada."
 material: "Acero dorado y cristal facetado"
+acero: true
 medida: "Tallas 6 a 9"
 stock: 15
 arte: "anillo"

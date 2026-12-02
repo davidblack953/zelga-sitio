@@ -6,6 +6,7 @@ categoria: "aretes"
 precio: 18.5
 detalle: "Piedra natural engastada, cierre hipoalergénico."
 material: "Acero quirúrgico y turquesa natural"
+acero: true
 medida: "4.2 cm de largo"
 stock: 4
 etiqueta: "Nuevo"

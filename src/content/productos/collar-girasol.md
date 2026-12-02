@@ -6,6 +6,7 @@ categoria: "collares"
 precio: 24
 detalle: "Dije esmaltado a mano en acero dorado."
 material: "Acero inoxidable dorado"
+acero: true
 medida: "45 cm + 5 cm"
 stock: 12
 etiqueta: "Más vendido"

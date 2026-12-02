@@ -6,6 +6,7 @@ categoria: "pulseras"
 precio: 22.5
 detalle: "Cuentas de vidrio con dije esmaltado."
 material: "Vidrio y acero dorado"
+acero: true
 medida: "18 cm + 3 cm"
 stock: 3
 etiqueta: "Edición corta"

@@ -72,9 +72,10 @@ collections:
         options:
           - { label: Collares, value: collares }
           - { label: Aretes, value: aretes }
-          - { label: Pulseras, value: pulseras }
+          - { label: Pulseras y brazaletes, value: pulseras }
           - { label: Anillos, value: anillos }
           - { label: Accesorios, value: accesorios }
+          - { label: Maquillaje, value: maquillaje }
 
       - label: Frase corta
         name: detalle
@@ -92,6 +93,13 @@ collections:
         name: material
         widget: string
         required: false
+
+      - label: Acero inoxidable
+        name: acero
+        widget: boolean
+        default: false
+        required: false
+        hint: Activalo si la pieza es de acero inoxidable. Sale con su sello y en el filtro "Acero inoxidable".
 
       - label: Medida
         name: medida

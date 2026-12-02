@@ -967,6 +967,35 @@ button, .boton {
 .carrusel-marcador[aria-current="true"]::before { inline-size: 1.4rem; background: var(--tinta); }
 .carrusel-marcador:focus-visible { outline: 2px solid var(--girasol); outline-offset: -2px; border-radius: 999px; }
 
+/* Sello "Acero inoxidable": pastilla fina con borde dorado. */
+.sello-acero {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-inline-start: .5rem;
+  padding: .12rem .5rem;
+  border: 1px solid color-mix(in oklab, var(--girasol) 70%, var(--linea-fuerte));
+  border-radius: 999px;
+  font-size: .625rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cafe);
+  vertical-align: .1em;
+  white-space: nowrap;
+}
+.sello-acero::before { content: "✦"; color: var(--girasol); letter-spacing: 0; }
+.sello-ficha { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--texto-suave); font-size: .9375rem; }
+.sello-ficha .sello-acero { margin-inline-start: 0; }
+
+/* Botón "Agregar" confirmado */
+.b-contorno.agregado { background: var(--turquesa); border-color: var(--turquesa); color: #fff; }
+
+/* Lupa en la ficha (solo con mouse) */
+.galeria-marco { overflow: clip; }
+.galeria-marco .foto > img { transition: scale .35s cubic-bezier(.2,.7,.2,1); transform-origin: var(--lupa-x, 50%) var(--lupa-y, 50%); }
+.galeria-marco.lupa .foto > img { scale: 1.9; cursor: zoom-in; }
+
 /* ---------- 11. Filtros ---------- */
 .catalogo { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 @media (min-width: 58rem) { .catalogo { grid-template-columns: 15rem 1fr; } }

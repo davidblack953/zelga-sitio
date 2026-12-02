@@ -31,6 +31,8 @@ params.getAll('cat').forEach((c) => {
   if (casilla) casilla.checked = true;
 });
 if (params.get('q')) document.getElementById('q').value = params.get('q');
+const casillaAcero = document.getElementById('acero');
+if (casillaAcero && params.get('acero')) casillaAcero.checked = true;
 if (params.get('max')) rango.value = params.get('max');
 if (params.get('orden')) orden.value = params.get('orden');
 
@@ -41,13 +43,15 @@ function aplicar() {
   const cats = new Set(datos.getAll('cat'));
   const q = (datos.get('q') || '').toString().trim().toLowerCase();
   const max = Number(datos.get('max') || Infinity);
+  const soloAcero = datos.has('acero');
 
   let visibles = 0;
   for (const li of items) {
     const ok =
       (!cats.size || cats.has(li.dataset.cat)) &&
       Number(li.dataset.precio) <= max &&
-      (!q || li.dataset.busca.includes(q));
+      (!q || li.dataset.busca.includes(q)) &&
+      (!soloAcero || li.dataset.acero === '1');
     li.toggleAttribute('hidden', !ok);
     if (ok) visibles++;
   }
@@ -63,11 +67,12 @@ function aplicar() {
   const piezas = visibles === 1 ? '1 pieza' : `${visibles} piezas`;
   const nombres = [...form.querySelectorAll('input[name="cat"]:checked')].map((c) => c.dataset.nombre);
   const resumen = [...nombres];
+  if (soloAcero) resumen.push('acero inoxidable');
   if (q) resumen.push(`“${q}”`);
   if (max < Number(rango.max)) resumen.push(`hasta $${max}`);
   cuenta.textContent = resumen.length ? `${piezas} · ${resumen.join(', ')}` : piezas;
 
-  const activos = cats.size + (q ? 1 : 0) + (max < Number(rango.max) ? 1 : 0);
+  const activos = cats.size + (soloAcero ? 1 : 0) + (q ? 1 : 0) + (max < Number(rango.max) ? 1 : 0);
   nFiltros.textContent = activos ? `(${activos})` : '';
   ver.textContent = visibles ? `Ver ${piezas}` : 'Sin resultados';
   vacio.toggleAttribute('hidden', visibles > 0);
@@ -81,6 +86,7 @@ function sincronizarUrl() {
   datos.getAll('cat').forEach((c) => p.append('cat', c));
   const q = (datos.get('q') || '').toString().trim();
   if (q) p.set('q', q);
+  if (datos.has('acero')) p.set('acero', '1');
   if (rango.value !== rango.max) p.set('max', rango.value);
   if (orden.value !== 'relevancia') p.set('orden', orden.value);
   history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);

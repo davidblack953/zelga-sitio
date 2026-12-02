@@ -1,6 +1,6 @@
 /* Ficha de producto: cantidad y agregar al pedido.
    La galería cambia de vista con CSS, sin JavaScript. */
-import { agregar, avisarEnVoz } from './carrito.js';
+import { agregar, avisarEnVoz, celebrar } from './carrito.js';
 
 const form = document.getElementById('form-agregar');
 if (form) {
@@ -43,5 +43,20 @@ if (form) {
     a.textContent = 'Revisar el pedido';
     confirmacion.append(a);
     avisarEnVoz(`Se agregó ${detalle} al carrito.`);
+    const visible = [...document.querySelectorAll('.galeria-marco > .foto > img')].find((i) => i.getClientRects().length);
+    celebrar(visible);
   });
+}
+
+/* Lupa: con mouse, la foto se amplía siguiendo el puntero. */
+const marco = document.querySelector('.galeria-marco');
+if (marco && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  marco.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = marco.getBoundingClientRect();
+    marco.style.setProperty('--lupa-x', `${((e.clientX - r.left) / r.width) * 100}%`);
+    marco.style.setProperty('--lupa-y', `${((e.clientY - r.top) / r.height) * 100}%`);
+    marco.classList.add('lupa');
+  });
+  marco.addEventListener('pointerleave', () => marco.classList.remove('lupa'));
 }

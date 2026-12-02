@@ -193,6 +193,44 @@ function pintarInsignia() {
   });
 }
 
+/* Respuesta visible al agregar: la foto vuela al carrito y el carrito
+   da un pequeño salto. Con "reducir movimiento" no vuela: el carrito
+   solo cambia de color un instante. */
+const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+export function celebrar(img) {
+  const destino = [...document.querySelectorAll('[data-carrito-boton]')]
+    .find((b) => b.getClientRects().length && b.getBoundingClientRect().width);
+  if (!destino) return;
+  const salto = () => destino.animate(
+    reducido.matches
+      ? [{ backgroundColor: 'var(--girasol)' }, { backgroundColor: 'transparent' }]
+      : [{ scale: 1 }, { scale: 1.22 }, { scale: .94 }, { scale: 1 }],
+    { duration: reducido.matches ? 700 : 520, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  if (reducido.matches || !img || !img.getClientRects().length) { salto(); return; }
+
+  const o = img.getBoundingClientRect();
+  const d = destino.getBoundingClientRect();
+  const lado = Math.min(o.width, o.height, 220);
+  const copia = img.cloneNode();
+  copia.removeAttribute('style');
+  Object.assign(copia.style, {
+    position: 'fixed', zIndex: 9999, pointerEvents: 'none', objectFit: 'cover',
+    left: `${o.left + (o.width - lado) / 2}px`, top: `${o.top + (o.height - lado) / 2}px`,
+    width: `${lado}px`, height: `${lado}px`, borderRadius: '50%',
+    boxShadow: '0 18px 40px -14px rgb(0 0 0 / .5)', viewTransitionName: 'none',
+  });
+  copia.alt = '';
+  document.body.append(copia);
+  const dx = d.left + d.width / 2 - (o.left + o.width / 2);
+  const dy = d.top + d.height / 2 - (o.top + o.height / 2);
+  copia.animate([
+    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+    { transform: `translate(${dx * .55}px, ${dy * .55 - 60}px) scale(.55)`, opacity: 1, offset: .55 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.12)`, opacity: .2 },
+  ], { duration: 750, easing: 'cubic-bezier(.45,.05,.3,1)' }).finished
+    .then(() => { copia.remove(); salto(); }, () => copia.remove());
+}
+
 /* Región cortés compartida para confirmar acciones. */
 let region;
 export function avisarEnVoz(texto) {
@@ -234,6 +272,14 @@ export function iniciarCarrito() {
       variante: d.variante || '',
     }, Number(d.cant) || 1);
     avisarEnVoz(`Se agregó ${d.nombre} al carrito.`);
+
+    /* En la tarjeta: la foto vuela y el botón confirma por un momento. */
+    celebrar(btn.closest('.card')?.querySelector('.foto > img'));
+    if (!btn.dataset.texto) btn.dataset.texto = btn.textContent;
+    btn.textContent = 'Agregado ✓';
+    btn.classList.add('agregado');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = btn.dataset.texto; btn.classList.remove('agregado'); }, 1600);
   });
 
   document.addEventListener('carrito:cambio', () => { pintarInsignia(); pintarDialogo(); });

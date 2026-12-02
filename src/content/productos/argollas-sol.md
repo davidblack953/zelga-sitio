@@ -6,6 +6,7 @@ categoria: "aretes"
 precio: 13
 detalle: "Argollas medianas con cierre de clic."
 material: "Acero inoxidable"
+acero: true
 medida: "3 cm de diámetro"
 stock: 25
 arte: "aretes"

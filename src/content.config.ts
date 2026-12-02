@@ -10,10 +10,11 @@ const productos = defineCollection({
   schema: z.object({
     nombre: z.string(),
     sku: z.string().optional(),
-    categoria: z.enum(['collares', 'aretes', 'pulseras', 'anillos', 'accesorios']),
+    categoria: z.enum(['collares', 'aretes', 'pulseras', 'anillos', 'accesorios', 'maquillaje']),
     precio: z.number(),
     detalle: z.string().optional(),
     material: z.string().optional(),
+    acero: z.boolean().default(false),
     medida: z.string().optional(),
     stock: z.number().default(1),
     etiqueta: z.string().optional(),
