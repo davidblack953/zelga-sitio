@@ -1,0 +1,9 @@
+# Plan de respaldo: si Cloudflare deja de ser opción, este archivo deja el
+# sitio listo para Netlify. Basta con conectar el repositorio en Netlify;
+# no hay que cambiar nada más (el panel de la dueña sigue igual).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
