@@ -86,7 +86,7 @@ const conFoto = todos.filter((p) => p.data.imagen);
         <a class="boton b-enlace" href="/tienda/">Ver todo</a>
       </div>
 
-      <ul class="categorias">
+      <ul class="categorias" data-estilo="circulo">
         {categorias.filter((c) => cuantas(c.id) > 0).map((c) => (
           <li class="categoria">
             <Foto imagen={fotoDe(c.id)} arte="dije" alt="" clase="categoria-foto" ratio="3 / 4" />
